@@ -1,0 +1,902 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="30">
+<head>
+<meta charset="utf-8">
+<title>Kisan Badlega - Off Season Coriander (Pro Motion Masterclass)</title>
+
+<!-- GOOGLE FONTS SUITE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;700;800;900&family=Khand:wght@500;600;700;800&family=Mukta:wght@400;600;700;800&family=Outfit:wght@500;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  @font-face {
+    font-family: 'Pravah';
+    src: url('fonts/Pravah.ttf') format('truetype');
+    font-weight: 400 900;
+    font-display: swap;
+  }
+
+  :root {
+    --bg-dark: #0b180d;
+    --emerald-deep: #14381b;
+    --emerald-mid: #255d31;
+    --emerald-vibrant: #22c55e;
+    --gold: #f59e0b;
+    --gold-light: #fef3c7;
+    --card-bg: #ffffff;
+    --card-border: #e2edd8;
+    --text-dark: #0f1c12;
+    --text-muted: #526658;
+    --grid-line: rgba(255, 255, 255, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--bg-dark);
+    background-image: 
+      linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px),
+      url('kisan_bg.jpg');
+    background-size: 36px 36px, 36px 36px, cover;
+    background-position: 0 0, 0 0, center center;
+    background-repeat: repeat, repeat, no-repeat;
+    font-family: 'Anek Devanagari', 'Pravah', 'Mukta', 'Poppins', sans-serif;
+    color: #ffffff;
+    perspective: 1400px;
+  }
+
+  /* ================= 1. AMBIENT LIGHT & PARTICLES ================= */
+  .ambient-glow-1 {
+    position: absolute;
+    width: 900px;
+    height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.35) 0%, transparent 70%);
+    top: 250px;
+    left: -200px;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 1;
+    animation: glowFloat 12s ease-in-out infinite alternate;
+  }
+  .ambient-glow-2 {
+    position: absolute;
+    width: 750px;
+    height: 750px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, transparent 65%);
+    top: 700px;
+    right: -150px;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 1;
+    animation: glowFloat2 10s ease-in-out infinite alternate;
+  }
+  @keyframes glowFloat {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+    100% { transform: translate(120px, 80px) scale(1.15); opacity: 0.45; }
+  }
+  @keyframes glowFloat2 {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+    100% { transform: translate(-100px, -60px) scale(1.12); opacity: 0.38; }
+  }
+
+  /* ================= 2. TOP PROGRESS BAR ================= */
+  .progress-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 500;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e, #f59e0b);
+    box-shadow: 0 0 16px rgba(34, 197, 94, 0.8);
+    animation: progressFill 30s linear forwards;
+  }
+  @keyframes progressFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  /* ================= 3. TOP FIXED HEADER ================= */
+  .top-header {
+    position: absolute;
+    top: 65px;
+    left: 65px;
+    right: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 300;
+    animation: headerDrop 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes headerDrop {
+    0% { transform: translateY(-40px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .brand-logo-frame {
+    width: 78px;
+    height: 78px;
+    border-radius: 20px;
+    border: 2.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(34, 197, 94, 0.35);
+    overflow: hidden;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .brand-logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .brand-names {
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-title {
+    font-size: 40px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+  }
+  .brand-handle {
+    font-size: 24px;
+    font-weight: 700;
+    color: #83A56D;
+    margin-top: 3px;
+  }
+  .header-badge {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: #14381b;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 12px 26px;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ================= 4. DECK SCENE CAROUSEL STAGE ================= */
+  .stage-container {
+    position: absolute;
+    top: 240px;
+    left: 65px;
+    right: 65px;
+    height: 1080px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .deck-wrap {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Fused Peeking Cards for 3D Layered Depth */
+  .peeking-card {
+    position: absolute;
+    width: 860px;
+    height: 820px;
+    border-radius: 36px;
+    background: rgba(229, 237, 222, 0.16);
+    backdrop-filter: blur(14px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    z-index: 10;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .peeking-left {
+    transform: translateX(-85px) rotate(-2.5deg) scale(0.92);
+    opacity: 0.55;
+  }
+  .peeking-right {
+    transform: translateX(85px) rotate(2.5deg) scale(0.92);
+    opacity: 0.55;
+  }
+
+  /* Main Active Card Container with 3D Float */
+  .active-card-container {
+    width: 100%;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-style: preserve-3d;
+  }
+
+  /* Top Category Pill */
+  .scene-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 2px solid #E5EDDE;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    border-radius: 999px;
+    padding: 12px 30px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #14381b;
+    margin-bottom: 22px;
+    transform: translateZ(30px);
+  }
+  .scene-pill-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    animation: pulseDot 1.8s infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+  }
+
+  /* Hero White Card with 3D Depth & Specular Shimmer */
+  .hero-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 36px;
+    padding: 48px 54px;
+    box-shadow: 
+      0 35px 70px rgba(0, 0, 0, 0.38),
+      0 10px 25px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border: 2.5px solid #E5EDDE;
+    border-right: 10px solid #22c55e;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-dark);
+  }
+
+  /* Specular Light Shimmer Sweep */
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      105deg,
+      transparent 42%,
+      rgba(255, 255, 255, 0.6) 48%,
+      rgba(255, 255, 255, 0.8) 50%,
+      transparent 55%
+    );
+    transform: rotate(25deg);
+    animation: lightSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+  @keyframes lightSweep {
+    0% { transform: translateX(-150%) rotate(25deg); }
+    30%, 100% { transform: translateX(150%) rotate(25deg); }
+  }
+
+  .card-title {
+    font-size: 58px;
+    font-weight: 900;
+    color: #0f1c12;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .card-subtitle {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+
+  /* SCENE 1: RATE COMPARISON CARDS */
+  .rate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 10px;
+  }
+  .rate-box {
+    border-radius: 24px;
+    padding: 26px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .rate-box.normal {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+  }
+  .rate-box.offseason {
+    background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+    border: 3px solid #f59e0b;
+    box-shadow: 0 16px 36px rgba(245, 158, 11, 0.28);
+    animation: goldPulse 3s ease-in-out infinite;
+  }
+  @keyframes goldPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.025); }
+  }
+  .rate-label {
+    font-size: 24px;
+    font-weight: 800;
+    color: #64748b;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .rate-box.offseason .rate-label {
+    color: #b45309;
+  }
+  .rate-num {
+    font-size: 54px;
+    font-family: 'Khand', 'Anek Devanagari', sans-serif;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.5px;
+  }
+  .rate-box.normal .rate-num { color: #475569; }
+  .rate-box.offseason .rate-num { color: #b45309; }
+  .rate-footer {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+  .rate-box.normal .rate-footer { color: #64748b; }
+  .rate-box.offseason .rate-footer { color: #d97706; }
+
+  /* SCENE 2 & 3: FEATURE ROWS WITH ANIMATED ICONS */
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .feature-row {
+    background: #f8faf8;
+    border: 1.5px solid #e1ede1;
+    border-radius: 20px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s;
+  }
+  .feature-icon-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    background: #dcfce7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(34, 197, 94, 0.2);
+  }
+  .feature-content {
+    flex: 1;
+  }
+  .feature-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #14381b;
+    margin-bottom: 4px;
+  }
+  .feature-desc {
+    font-size: 24px;
+    font-weight: 600;
+    color: #4b5563;
+    line-height: 1.35;
+  }
+
+  /* SCENE 4: PROFIT BANNER & STAT GRID */
+  .profit-highlight-banner {
+    background: linear-gradient(135deg, #14381b 0%, #16a34a 100%);
+    border-radius: 24px;
+    padding: 28px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 16px 40px rgba(22, 163, 74, 0.35);
+    margin-top: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .profit-tag {
+    font-size: 24px;
+    font-weight: 700;
+    opacity: 0.9;
+    margin-bottom: 6px;
+  }
+  .profit-digits {
+    font-size: 64px;
+    font-family: 'Khand', 'Anek Devanagari', sans-serif;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #fef08a;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  /* SCENE 5: HIGH-CONVERTING OUTRO */
+  .cta-big-btn {
+    background: linear-gradient(135deg, #15803d 0%, #22c55e 100%);
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 900;
+    padding: 22px 54px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 16px 36px rgba(34, 197, 94, 0.45);
+    margin-top: 26px;
+    animation: ctaPulse 2s ease-in-out infinite;
+  }
+  @keyframes ctaPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* CAROUSEL PAGINATION PILLS BELOW DECK */
+  .carousel-pills {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+    z-index: 50;
+  }
+  .c-pill {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(229, 237, 222, 0.35);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .c-pill.active {
+    width: 48px;
+    border-radius: 999px;
+    background: #83A56D;
+    box-shadow: 0 0 16px rgba(131, 165, 109, 0.8);
+  }
+
+  /* ================= 5. BOTTOM PRESENTER & KINETIC CAPTIONS ================= */
+  .bottom-stage {
+    position: absolute;
+    bottom: 110px;
+    left: 65px;
+    right: 65px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    z-index: 300;
+  }
+
+  /* Animated Farmer Presenter Character */
+  .farmer-avatar-wrap {
+    width: 210px;
+    height: 210px;
+    flex-shrink: 0;
+    animation: farmerSway 3s ease-in-out infinite;
+  }
+  @keyframes farmerSway {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-1.5deg); }
+  }
+  .farmer-eyes {
+    transform-origin: 50% 40px;
+    animation: eyeBlink 3.4s infinite;
+  }
+  @keyframes eyeBlink {
+    0%, 94%, 100% { transform: scaleY(1); }
+    96%, 98% { transform: scaleY(0.1); }
+  }
+  .farmer-hand {
+    transform-origin: 26px 85px;
+    animation: handGesture 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes handGesture {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-22deg); }
+  }
+
+  /* Kinetic Subtitle Typography */
+  .caption-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .caption-line {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1.32;
+    color: #ffffff;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+    text-wrap: balance;
+  }
+  .hl-green {
+    color: #83A56D;
+    text-shadow: 0 2px 12px rgba(131, 165, 109, 0.6);
+  }
+  .hl-gold {
+    color: #facc15;
+    text-shadow: 0 2px 14px rgba(250, 204, 21, 0.7);
+  }
+
+  /* SCENE CONTAINER TRANSITIONS VIA DATA-START & DATA-DURATION */
+  .scene-block {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+
+  <!-- AUDIO SOUNDTRACK & VOICE NARRATION -->
+  <audio id="bgm" src="ref_audio.mp3" data-volume="0.12" data-fade-in="1" data-fade-out="2" data-duck="0.22" loop></audio>
+  
+  <audio id="v1" src="kb_voice_1.mp3" data-start="0.4" data-volume="1.0"></audio>
+  <audio id="v2" src="kb_voice_2.mp3" data-start="7.0" data-volume="1.0"></audio>
+  <audio id="v3" src="kb_voice_3.mp3" data-start="12.8" data-volume="1.0"></audio>
+  <audio id="v4" src="kb_voice_4.mp3" data-start="19.0" data-volume="1.0"></audio>
+  <audio id="v5" src="kb_voice_5.mp3" data-start="25.2" data-volume="1.0"></audio>
+
+  <!-- SOUND EFFECTS (PRO TIMING) -->
+  <audio id="sfxWhoosh" src="sfx_whoosh.mp3" data-start="6.8" data-volume="0.6"></audio>
+  <audio id="sfxWhoosh2" src="sfx_whoosh.mp3" data-start="12.6" data-volume="0.6"></audio>
+  <audio id="sfxWhoosh3" src="sfx_whoosh.mp3" data-start="18.8" data-volume="0.6"></audio>
+  <audio id="sfxSlam" src="sfx_slam.mp3" data-start="1.8" data-volume="0.75"></audio>
+  <audio id="sfxPop" src="sfx_pop.mp3" data-start="13.8" data-volume="0.65"></audio>
+
+  <!-- AMBIENT LIGHT PARTICLES -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- TOP PROGRESS BAR -->
+  <div class="progress-wrap">
+    <div class="progress-bar"></div>
+  </div>
+
+  <!-- FIXED TOP HEADER: KISAN BADLEGA -->
+  <header class="top-header">
+    <div class="brand-group">
+      <div class="brand-logo-frame">
+        <img src="kisan_logo.png" alt="Kisan Badlega">
+      </div>
+      <div class="brand-names">
+        <span class="brand-title">किसान बदलेगा</span>
+        <span class="brand-handle">@kisanbadlega</span>
+      </div>
+    </div>
+    <div class="header-badge">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+      </svg>
+      <span>30-दिन सुपर फसल</span>
+    </div>
+  </header>
+
+  <!-- CAROUSEL DECK STAGE -->
+  <div class="stage-container">
+    <div class="deck-wrap">
+      <!-- 3D PEEKING CARDS -->
+      <div class="peeking-card peeking-left"></div>
+      <div class="peeking-card peeking-right"></div>
+
+      <!-- ACTIVE STAGE SCENES (0s - 30s) -->
+
+      <!-- SCENE 1 (0.0s - 7.0s): HOOK & 4X MANDI RATE COMPARISON -->
+      <div class="scene-block" id="scene1" data-start="0.0" data-duration="7.0">
+        <div class="active-card-container">
+          <div class="scene-pill">
+            <span class="scene-pill-dot"></span>
+            <span>#01 Hook • 4X मंडी भाव</span>
+          </div>
+          <div class="hero-card">
+            <h1 class="card-title">ऑफ-सीजन हरा धनिया</h1>
+            <p class="card-subtitle">गर्मियों और बरसात में उगाएं और 4 गुना अधिक मंडी भाव पाएं।</p>
+            <div class="rate-grid">
+              <div class="rate-box normal">
+                <div class="rate-label">सामान्य सीजन भाव</div>
+                <div class="rate-num">₹20-30</div>
+                <div class="rate-footer">प्रति किलो (सर्दियों में)</div>
+              </div>
+              <div class="rate-box offseason">
+                <div class="rate-label">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                  <span>ऑफ-सीजन मंडी भाव</span>
+                </div>
+                <div class="rate-num">₹150-200</div>
+                <div class="rate-footer">4X से 6X बंपर रेट!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 2 (7.0s - 12.8s): SOIL & CLIMATE -->
+      <div class="scene-block" id="scene2" data-start="7.0" data-duration="5.8">
+        <div class="active-card-container">
+          <div class="scene-pill">
+            <span class="scene-pill-dot"></span>
+            <span>#02 Base • मिट्टी और तैयारी</span>
+          </div>
+          <div class="hero-card">
+            <h1 class="card-title">सही मिट्टी और बुवाई का समय</h1>
+            <p class="card-subtitle">मई-जून की भीषण गर्मी और जुलाई की बारिश में ऐसे करें शुरुआत:</p>
+            <div class="feature-list">
+              <div class="feature-row">
+                <div class="feature-icon-badge">🌱</div>
+                <div class="feature-content">
+                  <div class="feature-title">बलुई दोमट मिट्टी (Sandy Loam)</div>
+                  <div class="feature-desc">उत्तम जल निकासी वाली जमीन, pH मान 6.5 से 7.5</div>
+                </div>
+              </div>
+              <div class="feature-row">
+                <div class="feature-icon-badge">💧</div>
+                <div class="feature-content">
+                  <div class="feature-title">बीज उपचार और पोटाश खाद</div>
+                  <div class="feature-desc">बीज को दो टुकड़ों में तोड़कर ट्राइकोडर्मा से उपचारित करें</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 3 (12.8s - 19.0s): SHADE NET & BED TECH -->
+      <div class="scene-block" id="scene3" data-start="12.8" data-duration="6.2">
+        <div class="active-card-container">
+          <div class="scene-pill">
+            <span class="scene-pill-dot"></span>
+            <span>#03 Shield • धूप व बारिश से सुरक्षा</span>
+          </div>
+          <div class="hero-card">
+            <h1 class="card-title">शेड नेट और बेड तकनीक</h1>
+            <p class="card-subtitle">ऑफ-सीजन मौसम में फसल बचाने का सुरक्षा कवच:</p>
+            <div class="feature-list">
+              <div class="feature-row">
+                <div class="feature-icon-badge">☀️</div>
+                <div class="feature-content">
+                  <div class="feature-title">50% ग्रीन शेड नेट</div>
+                  <div class="feature-desc">तेज धूप और लू से 5-7 डिग्री तापमान कम रखता है</div>
+                </div>
+              </div>
+              <div class="feature-row">
+                <div class="feature-icon-badge">⛰️</div>
+                <div class="feature-content">
+                  <div class="feature-title">15 सेमी उठी हुई क्यारियां (Raised Beds)</div>
+                  <div class="feature-desc">बारिश के फालतू पानी को तुरंत बाहर निकालती हैं</div>
+                </div>
+              </div>
+              <div class="feature-row">
+                <div class="feature-icon-badge">🚿</div>
+                <div class="feature-content">
+                  <div class="feature-title">स्प्रिंकलर या फव्वारा सिंचाई</div>
+                  <div class="feature-desc">हल्की नमी बनाए रखें, बीज बहेगा नहीं</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 4 (19.0s - 25.2s): HARVEST & 2 LAKH PROFIT -->
+      <div class="scene-block" id="scene4" data-start="19.0" data-duration="6.2">
+        <div class="active-card-container">
+          <div class="scene-pill">
+            <span class="scene-pill-dot"></span>
+            <span>#04 Profit • कमाई का हिसाब</span>
+          </div>
+          <div class="hero-card">
+            <h1 class="card-title">कटाई और बंपर कमाई</h1>
+            <p class="card-subtitle">बुवाई के मात्र 30 से 35 दिनों बाद पहली कटाई शुरू:</p>
+            <div class="profit-highlight-banner">
+              <div class="profit-tag">1 एकड़ में अनुमानित शुद्ध मुनाफा</div>
+              <div class="profit-digits">₹1,50,000 - ₹2,00,000</div>
+            </div>
+            <div style="display:flex; justify-content:space-around; margin-top:16px;">
+              <span style="font-size:24px; font-weight:700; color:#14381b;">⏱️ फसल अवधि: 30-35 दिन</span>
+              <span style="font-size:24px; font-weight:700; color:#d97706;">💰 शुद्ध बचत: 75% से अधिक</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 5 (25.2s - 30.0s): OUTRO & CALL TO ACTION -->
+      <div class="scene-block" id="scene5" data-start="25.2" data-duration="4.8">
+        <div class="active-card-container">
+          <div class="scene-pill">
+            <span class="scene-pill-dot"></span>
+            <span>#05 Action • किसान बदलेगा</span>
+          </div>
+          <div class="hero-card" style="text-align:center;">
+            <h1 class="card-title" style="margin-bottom:8px;">किसान बदलेगा तभी देश बदलेगा!</h1>
+            <p class="card-subtitle">कम जमीन • कम समय • 4 गुना कमाई</p>
+            
+            <div style="background:#f8faf8; border-radius:20px; padding:20px; margin-top:14px; text-align:left;">
+              <div style="font-size:24px; font-weight:800; color:#14381b; margin-bottom:6px;">✓ 30 दिन की सुपर फास्ट नकदी फसल</div>
+              <div style="font-size:24px; font-weight:800; color:#14381b; margin-bottom:6px;">✓ ऑफ-सीजन में 4X से 6X बंपर भाव</div>
+              <div style="font-size:24px; font-weight:800; color:#14381b;">✓ स्मार्ट किसान बनें, मुनाफा बढ़ाएं</div>
+            </div>
+
+            <div class="cta-big-btn">
+              <span>फॉलो करें • किसान बदलेगा</span>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CAROUSEL PAGINATION PILLS -->
+    <div class="carousel-pills">
+      <div class="c-pill" id="cpill1"></div>
+      <div class="c-pill" id="cpill2"></div>
+      <div class="c-pill" id="cpill3"></div>
+      <div class="c-pill" id="cpill4"></div>
+      <div class="c-pill" id="cpill5"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM PRESENTER AVATAR & KINETIC CAPTIONS -->
+  <div class="bottom-stage">
+    <!-- SVG Farmer Presenter with Rigged Animatable Limbs -->
+    <div class="farmer-avatar-wrap">
+      <svg width="210" height="210" viewBox="0 0 120 120" fill="none">
+        <!-- Turban -->
+        <path d="M25 35 C 25 15, 95 15, 95 35 C 95 48, 25 48, 25 35 Z" fill="#f59e0b"/>
+        <path d="M30 26 C 45 12, 75 12, 90 26" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+        <rect x="22" y="32" width="76" height="10" rx="5" fill="#d97706"/>
+        
+        <!-- Face -->
+        <rect x="35" y="38" width="50" height="42" rx="12" fill="#fed7aa"/>
+        
+        <!-- Rigged Blinking Eyes -->
+        <g class="farmer-eyes">
+          <circle cx="48" cy="52" r="4" fill="#1f2937"/>
+          <circle cx="72" cy="52" r="4" fill="#1f2937"/>
+        </g>
+        
+        <!-- Big Moustache -->
+        <path d="M42 66 Q 60 72 60 63 Q 60 72 78 66 Q 84 63 80 60 Q 60 64 60 60 Q 60 64 40 60 Q 36 63 42 66 Z" fill="#1f2937"/>
+        
+        <!-- Body Kurta -->
+        <rect x="30" y="78" width="60" height="42" rx="14" fill="#16a34a"/>
+        <rect x="36" y="84" width="48" height="36" rx="8" fill="#eab308"/>
+        
+        <!-- Animated Waving Hand -->
+        <g class="farmer-hand">
+          <rect x="18" y="82" width="16" height="28" rx="8" fill="#16a34a"/>
+          <circle cx="26" cy="112" r="8" fill="#fed7aa"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- KINETIC CAPTIONS SYNCED FRAME-EXACT -->
+    <div class="caption-container">
+      <!-- Beat 1: 0.0s - 7.0s -->
+      <div class="caption-line" id="cap1" data-start="0.0" data-duration="7.0">
+        सिर्फ 30 दिन में <span class="hl-green">4X बंपर मुनाफा!</span><br>धनिया का <span class="hl-gold">सीक्रेट फॉर्मूला!</span>
+      </div>
+      <!-- Beat 2: 7.0s - 12.8s -->
+      <div class="caption-line" id="cap2" data-start="7.0" data-duration="5.8">
+        बलुई दोमट मिट्टी चुनें, <span class="hl-gold">बीज उपचार</span> और पोटाश खाद के साथ बुवाई करें!
+      </div>
+      <!-- Beat 3: 12.8s - 19.0s -->
+      <div class="caption-line" id="cap3" data-start="12.8" data-duration="6.2">
+        <span class="hl-green">50% शेड नेट</span> और उठी क्यारियों में बुवाई करें!
+      </div>
+      <!-- Beat 4: 19.0s - 25.2s -->
+      <div class="caption-line" id="cap4" data-start="19.0" data-duration="6.2">
+        30 दिन बाद कटाई शुरू! <span class="hl-gold">1 एकड़ में 2 लाख</span> तक का शुद्ध मुनाफा!
+      </div>
+      <!-- Beat 5: 25.2s - 30.0s -->
+      <div class="caption-line" id="cap5" data-start="25.2" data-duration="4.8">
+        ज्यादा मुनाफे के लिए <span class="hl-green">किसान बदलेगा</span> को फॉलो करें अभी!
+      </div>
+    </div>
+  </div>
+
+  <!-- GIVE MOTION MASTER CHOREOGRAPHY SCRIPT -->
+  <script>
+    // 1. SCENE 1 CHOREOGRAPHY
+    gm.timeline('#scene1')
+      .from('#scene1 .scene-pill', { y: -30, opacity: 0, scale: 0.85, ease: 'back.out(1.6)', duration: 0.6 }, 0.1)
+      .from('#scene1 .hero-card', { y: 100, opacity: 0, scale: 0.9, rotateX: 12, ease: 'expo.out', duration: 0.8 }, 0.2)
+      .from('#scene1 .card-title', { y: 40, opacity: 0, letterSpacing: '0.08em', ease: 'expo.out', duration: 0.7 }, 0.4)
+      .from('#scene1 .rate-box.normal', { x: -60, opacity: 0, ease: 'back.out(1.4)', duration: 0.7 }, 0.6)
+      .from('#scene1 .rate-box.offseason', { x: 60, opacity: 0, scale: 0.9, ease: 'back.out(1.8)', duration: 0.8 }, 0.8)
+      .to('#scene1', { x: -1080, opacity: 0, rotate: -4, ease: 'power3.in', duration: 0.5 }, 6.5);
+
+    // 2. SCENE 2 CHOREOGRAPHY
+    gm.timeline('#scene2')
+      .from('#scene2 .scene-pill', { y: -30, opacity: 0, ease: 'back.out(1.6)', duration: 0.6 }, 0.0)
+      .from('#scene2 .hero-card', { x: 1080, opacity: 0, rotate: 6, ease: 'expo.out', duration: 0.75 }, 0.1)
+      .from('#scene2 .feature-row', { y: 50, opacity: 0, stagger: 0.18, ease: 'power3.out', duration: 0.65 }, 0.3)
+      .to('#scene2', { x: -1080, opacity: 0, rotate: -4, ease: 'power3.in', duration: 0.5 }, 5.3);
+
+    // 3. SCENE 3 CHOREOGRAPHY
+    gm.timeline('#scene3')
+      .from('#scene3 .scene-pill', { y: -30, opacity: 0, ease: 'back.out(1.6)', duration: 0.6 }, 0.0)
+      .from('#scene3 .hero-card', { x: 1080, opacity: 0, rotate: 6, ease: 'expo.out', duration: 0.75 }, 0.1)
+      .from('#scene3 .feature-row', { y: 50, opacity: 0, stagger: 0.15, ease: 'power3.out', duration: 0.65 }, 0.3)
+      .to('#scene3', { x: -1080, opacity: 0, rotate: -4, ease: 'power3.in', duration: 0.5 }, 5.7);
+
+    // 4. SCENE 4 CHOREOGRAPHY
+    gm.timeline('#scene4')
+      .from('#scene4 .scene-pill', { y: -30, opacity: 0, ease: 'back.out(1.6)', duration: 0.6 }, 0.0)
+      .from('#scene4 .hero-card', { x: 1080, opacity: 0, rotate: 6, ease: 'expo.out', duration: 0.75 }, 0.1)
+      .from('#scene4 .profit-highlight-banner', { scale: 0.75, opacity: 0, ease: 'back.out(1.8)', duration: 0.8 }, 0.3)
+      .to('#scene4', { x: -1080, opacity: 0, rotate: -4, ease: 'power3.in', duration: 0.5 }, 5.7);
+
+    // 5. SCENE 5 CHOREOGRAPHY
+    gm.timeline('#scene5')
+      .from('#scene5 .scene-pill', { y: -30, opacity: 0, ease: 'back.out(1.6)', duration: 0.6 }, 0.0)
+      .from('#scene5 .hero-card', { y: 80, opacity: 0, scale: 0.88, ease: 'back.out(1.5)', duration: 0.8 }, 0.1)
+      .from('#scene5 .cta-big-btn', { scale: 0.6, opacity: 0, ease: 'back.out(2.0)', duration: 0.7 }, 0.4);
+
+    // 6. CAROUSEL PAGINATION PILLS ANIMATION
+    gm.onFrame((t) => {
+      const pills = [
+        document.getElementById('cpill1'),
+        document.getElementById('cpill2'),
+        document.getElementById('cpill3'),
+        document.getElementById('cpill4'),
+        document.getElementById('cpill5'),
+      ];
+      let activeIdx = 0;
+      if (t >= 25.2) activeIdx = 4;
+      else if (t >= 19.0) activeIdx = 3;
+      else if (t >= 12.8) activeIdx = 2;
+      else if (t >= 7.0) activeIdx = 1;
+
+      pills.forEach((p, idx) => {
+        if (p) {
+          if (idx === activeIdx) p.classList.add('active');
+          else p.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

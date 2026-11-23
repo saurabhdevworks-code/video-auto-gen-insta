@@ -567,6 +567,15 @@
     <div class="logo-tag">AI Video Creator</div>
   </div>
 
+  <!-- VIDEO REEL SWITCHER -->
+  <div style="display:flex; align-items:center; gap:8px;">
+    <span style="font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;">Pro Video:</span>
+    <select class="select" id="reelSwitcher" style="width:auto; padding:6px 12px; font-size:12px; font-weight:700; border-color:var(--accent); background:#171d27; color:#fff;">
+      <option value="kisan_pro_coriander.html" selected>🌱 Video 1: ऑफ-सीजन हरा धनिया (4X कमाई)</option>
+      <option value="kisan_pro_drip_tech.html">💧 Video 2: स्मार्ट ड्रिप सिंचाई (खाद बचत)</option>
+    </select>
+  </div>
+
   <div class="header-actions">
     <button class="btn btn-secondary" id="btnReset">↺ Reset</button>
     <button class="btn btn-secondary" id="btnDownload">📥 Download HTML</button>
@@ -1214,6 +1223,15 @@
       }, 100);
     } else {
       clearInterval(playInterval);
+    }
+  });
+
+  // REEL SWITCHER
+  document.getElementById('reelSwitcher').addEventListener('change', (e) => {
+    previewFrame.src = e.target.value;
+    if (timelineSlider) {
+      timelineSlider.value = 0;
+      timeDisplay.textContent = '0.00s / 30.00s';
     }
   });
 

@@ -1,0 +1,770 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="30">
+<head>
+<meta charset="utf-8">
+<title>Kisan Badlega - Smart Drip Irrigation & Fertilizer Savings (Pro Reel)</title>
+
+<!-- GOOGLE FONTS SUITE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;700;800;900&family=Khand:wght@500;600;700;800&family=Mukta:wght@400;600;700;800&family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  @font-face {
+    font-family: 'Pravah';
+    src: url('fonts/Pravah.ttf') format('truetype');
+    font-weight: 400 900;
+    font-display: swap;
+  }
+
+  :root {
+    --bg-dark: #07130a;
+    --cyber-emerald: #10b981;
+    --neon-green: #34d399;
+    --gold: #f59e0b;
+    --gold-glow: rgba(245, 158, 11, 0.35);
+    --card-bg: #ffffff;
+    --card-border: #d1fae5;
+    --text-dark: #062413;
+    --text-muted: #4b6354;
+    --grid-line: rgba(52, 211, 153, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--bg-dark);
+    background-image: 
+      radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.22) 0%, transparent 50%),
+      radial-gradient(circle at 20% 75%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
+      linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    font-family: 'Anek Devanagari', 'Pravah', 'Mukta', 'Plus Jakarta Sans', sans-serif;
+    color: #ffffff;
+    perspective: 1400px;
+  }
+
+  /* ================= 1. DYNAMIC SVG BLUEPRINT WATER FLOW ================= */
+  .tech-lines-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.65;
+  }
+
+  /* ================= 2. TOP PROGRESS BAR ================= */
+  .top-progress-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 500;
+  }
+  .top-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #10b981, #06b6d4, #f59e0b);
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.9);
+    animation: progressRun 30s linear forwards;
+  }
+  @keyframes progressRun {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  /* ================= 3. TOP BRAND HEADER ================= */
+  .top-header {
+    position: absolute;
+    top: 65px;
+    left: 65px;
+    right: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 300;
+    animation: headerSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes headerSlide {
+    0% { transform: translateY(-40px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .brand-logo-wrap {
+    width: 78px;
+    height: 78px;
+    border-radius: 22px;
+    border: 2.5px solid rgba(52, 211, 153, 0.6);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(16, 185, 129, 0.4);
+    overflow: hidden;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .brand-logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .brand-text-col {
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-title {
+    font-size: 40px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
+  }
+  .brand-sub {
+    font-size: 24px;
+    font-weight: 700;
+    color: #34d399;
+    margin-top: 3px;
+  }
+  .header-tag {
+    background: rgba(16, 185, 129, 0.18);
+    border: 2px solid rgba(52, 211, 153, 0.5);
+    color: #34d399;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 12px 26px;
+    border-radius: 999px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ================= 4. MAIN DECK CAROUSEL STAGE ================= */
+  .stage-wrap {
+    position: absolute;
+    top: 240px;
+    left: 65px;
+    right: 65px;
+    height: 1080px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .deck-stack {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 850px;
+  }
+
+  /* 3D Glass Peeking Layers */
+  .glass-peeking-card {
+    position: absolute;
+    width: 860px;
+    height: 820px;
+    border-radius: 36px;
+    background: rgba(16, 185, 129, 0.08);
+    backdrop-filter: blur(16px);
+    border: 2px solid rgba(52, 211, 153, 0.25);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .p-left {
+    transform: translateX(-85px) rotate(-3deg) scale(0.92);
+    opacity: 0.5;
+  }
+  .p-right {
+    transform: translateX(85px) rotate(3deg) scale(0.92);
+    opacity: 0.5;
+  }
+
+  /* Floating Category Pill */
+  .category-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 2px solid #d1fae5;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    border-radius: 999px;
+    padding: 12px 32px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #065f46;
+    margin-bottom: 22px;
+  }
+  .pulse-node {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 12px #10b981;
+    animation: nodeBlink 1.6s infinite;
+  }
+  @keyframes nodeBlink {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+
+  /* Main Tech White Card */
+  .main-tech-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 36px;
+    padding: 48px 54px;
+    box-shadow: 
+      0 40px 80px rgba(0, 0, 0, 0.45),
+      0 12px 30px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border: 2.5px solid #d1fae5;
+    border-right: 10px solid #10b981;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-dark);
+  }
+
+  /* Specular Light Sweep */
+  .main-tech-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      105deg,
+      transparent 42%,
+      rgba(255, 255, 255, 0.6) 48%,
+      rgba(255, 255, 255, 0.85) 50%,
+      transparent 55%
+    );
+    transform: rotate(25deg);
+    animation: techSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+  @keyframes techSweep {
+    0% { transform: translateX(-150%) rotate(25deg); }
+    30%, 100% { transform: translateX(150%) rotate(25deg); }
+  }
+
+  .tech-card-title {
+    font-size: 58px;
+    font-weight: 900;
+    color: #062413;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .tech-card-sub {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+
+  /* STAT PILL BADGES */
+  .stat-3col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .stat-pill {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 20px;
+    padding: 22px 14px;
+    text-align: center;
+  }
+  .stat-pill.highlight {
+    background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #10b981;
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22);
+  }
+  .stat-metric {
+    font-size: 52px;
+    font-family: 'Khand', 'Anek Devanagari', sans-serif;
+    font-weight: 900;
+    color: #047857;
+    line-height: 1;
+  }
+  .stat-metric.gold {
+    color: #d97706;
+  }
+  .stat-caption {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4b6354;
+    margin-top: 6px;
+  }
+
+  /* WATER SAVING ANIMATED DIAGRAM */
+  .drip-tech-diagram {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 14px;
+  }
+  .diagram-icon-box {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: #e0f2fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    flex-shrink: 0;
+  }
+  .diagram-details {
+    flex: 1;
+  }
+  .diagram-heading {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0369a1;
+    margin-bottom: 4px;
+  }
+  .diagram-body {
+    font-size: 24px;
+    color: #475569;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* MEGA PROFIT CARD */
+  .profit-banner-pro {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+    border-radius: 24px;
+    padding: 30px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 18px 45px rgba(5, 150, 105, 0.4);
+    margin-top: 14px;
+  }
+  .profit-sublabel {
+    font-size: 24px;
+    font-weight: 700;
+    opacity: 0.92;
+    margin-bottom: 6px;
+  }
+  .profit-huge-num {
+    font-size: 68px;
+    font-family: 'Khand', 'Anek Devanagari', sans-serif;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #fef08a;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  /* OUTRO CTA BUTTON */
+  .pro-cta-btn {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 900;
+    padding: 22px 56px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 16px 40px rgba(16, 185, 129, 0.5);
+    margin-top: 24px;
+    animation: proCtaBounce 2s ease-in-out infinite;
+  }
+  @keyframes proCtaBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* CAROUSEL PAGINATION PILLS */
+  .carousel-nav-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+    z-index: 50;
+  }
+  .d-pill {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(52, 211, 153, 0.35);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .d-pill.active {
+    width: 48px;
+    border-radius: 999px;
+    background: #34d399;
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.9);
+  }
+
+  /* ================= 5. BOTTOM PRESENTER & CAPTIONS ================= */
+  .bottom-dock {
+    position: absolute;
+    bottom: 110px;
+    left: 65px;
+    right: 65px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    z-index: 300;
+  }
+
+  .smart-avatar-box {
+    width: 210px;
+    height: 210px;
+    flex-shrink: 0;
+    animation: avatarHover 3s ease-in-out infinite;
+  }
+  @keyframes avatarHover {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .live-caption-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .caption-phrase {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1.32;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+    text-wrap: balance;
+  }
+  .glow-cyan {
+    color: #38bdf8;
+    text-shadow: 0 2px 14px rgba(56, 189, 248, 0.7);
+  }
+  .glow-green {
+    color: #34d399;
+    text-shadow: 0 2px 14px rgba(52, 211, 153, 0.7);
+  }
+  .glow-amber {
+    color: #facc15;
+    text-shadow: 0 2px 16px rgba(250, 204, 21, 0.8);
+  }
+
+  .stage-scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 25;
+  }
+  .active-card-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+
+  <!-- AUDIO SOUNDTRACK -->
+  <audio id="bgm" src="ref_audio.mp3" data-volume="0.14" data-fade-in="1" data-fade-out="2" data-duck="0.22" loop></audio>
+  
+  <audio id="v1" src="kb_voice_1.mp3" data-start="0.4" data-volume="1.0"></audio>
+  <audio id="v2" src="kb_voice_2.mp3" data-start="7.0" data-volume="1.0"></audio>
+  <audio id="v3" src="kb_voice_3.mp3" data-start="12.8" data-volume="1.0"></audio>
+  <audio id="v4" src="kb_voice_4.mp3" data-start="19.0" data-volume="1.0"></audio>
+  <audio id="v5" src="kb_voice_5.mp3" data-start="25.2" data-volume="1.0"></audio>
+
+  <!-- SOUND EFFECTS -->
+  <audio id="sfxWhoosh" src="sfx_whoosh.mp3" data-start="6.8" data-volume="0.65"></audio>
+  <audio id="sfxWhoosh2" src="sfx_whoosh.mp3" data-start="12.6" data-volume="0.65"></audio>
+  <audio id="sfxWhoosh3" src="sfx_whoosh.mp3" data-start="18.8" data-volume="0.65"></audio>
+  <audio id="sfxSlam" src="sfx_slam.mp3" data-start="1.8" data-volume="0.75"></audio>
+
+  <!-- TOP PROGRESS BAR -->
+  <div class="top-progress-wrap">
+    <div class="top-progress-fill"></div>
+  </div>
+
+  <!-- FIXED TOP BRAND HEADER -->
+  <header class="top-header">
+    <div class="brand-left">
+      <div class="brand-logo-wrap">
+        <img src="kisan_logo.png" alt="Kisan Badlega">
+      </div>
+      <div class="brand-text-col">
+        <span class="brand-title">किसान बदलेगा</span>
+        <span class="brand-sub">@kisanbadlega</span>
+      </div>
+    </div>
+    <div class="header-tag">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+      </svg>
+      <span>स्मार्ट सिंचाई तकनीक</span>
+    </div>
+  </header>
+
+  <!-- MAIN DECK STAGE -->
+  <div class="stage-wrap">
+    <div class="deck-stack">
+      <!-- 3D PEEKING LAYERS -->
+      <div class="glass-peeking-card p-left"></div>
+      <div class="glass-peeking-card p-right"></div>
+
+      <!-- SCENE 1 (0.0s - 7.0s): HOOK: 70% WATER SAVING & 3X YIELD -->
+      <div class="stage-scene" id="dripScene1" data-start="0.0" data-duration="7.0">
+        <div class="active-card-wrapper">
+          <div class="category-pill">
+            <span class="pulse-node"></span>
+            <span>#01 Innovation • ड्रिप क्रांति</span>
+          </div>
+          <div class="main-tech-card">
+            <h1 class="tech-card-title">ड्रिप से 70% पानी व खाद की बचत</h1>
+            <p class="tech-card-sub">खुली सिंचाई की जगह सीधे पौधों की जड़ों में पानी और फर्टिलाइजर:</p>
+            <div class="stat-3col">
+              <div class="stat-pill highlight">
+                <div class="stat-metric">70%</div>
+                <div class="stat-caption">💧 पानी की बचत</div>
+              </div>
+              <div class="stat-pill highlight">
+                <div class="stat-metric gold">50%</div>
+                <div class="stat-caption">🌾 पैदावार वृद्धि</div>
+              </div>
+              <div class="stat-pill">
+                <div class="stat-metric">60%</div>
+                <div class="stat-caption">⚡ खाद की बचत</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 2 (7.0s - 12.8s): VENTURI FERTIGATION SYSTEM -->
+      <div class="stage-scene" id="dripScene2" data-start="7.0" data-duration="5.8">
+        <div class="active-card-wrapper">
+          <div class="category-pill">
+            <span class="pulse-node"></span>
+            <span>#02 Tech • वेंचुरी फर्टीगेशन</span>
+          </div>
+          <div class="main-tech-card">
+            <h1 class="tech-card-title">वेंचुरी से खाद देना हुआ आसान</h1>
+            <p class="tech-card-sub">घुलनशील खाद (19:19:19, 0:52:34) सीधे ड्रिप लाइन में मिक्स:</p>
+            <div class="drip-tech-diagram">
+              <div class="diagram-icon-box">🧪</div>
+              <div class="diagram-details">
+                <div class="diagram-heading">100% सटीक पोषण (Zero Waste)</div>
+                <div class="diagram-body">खाद का एक भी दाना बर्बाद नहीं होता, जड़ों को मिलता है पूरा आहार।</div>
+              </div>
+            </div>
+            <div class="drip-tech-diagram" style="margin-top:12px;">
+              <div class="diagram-icon-box">⏱️</div>
+              <div class="diagram-details">
+                <div class="diagram-heading">मजदूरी में 80% कमी</div>
+                <div class="diagram-body">1 व्यक्ति पूरे खेत में 15 मिनट में खाद दे सकता है।</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 3 (12.8s - 19.0s): GOVERNMENT SUBSIDY -->
+      <div class="stage-scene" id="dripScene3" data-start="12.8" data-duration="6.2">
+        <div class="active-card-wrapper">
+          <div class="category-pill">
+            <span class="pulse-node"></span>
+            <span>#03 Subsidy • सरकारी अनुदान</span>
+          </div>
+          <div class="main-tech-card">
+            <h1 class="tech-card-title">पीएम कृषि सिंचाई योजना अनुदान</h1>
+            <p class="tech-card-sub">ड्रिप सिस्टम पर सरकार दे रही है भारी सब्सिडी:</p>
+            <div style="background:#f0fdf4; border:2px solid #86efac; border-radius:22px; padding:24px; text-align:center; margin-top:10px;">
+              <div style="font-size:26px; font-weight:800; color:#15803d; margin-bottom:6px;">लघु व सीमांत किसानों को</div>
+              <div style="font-size:62px; font-family:'Khand', sans-serif; font-weight:900; color:#047857; line-height:1;">70% से 90% सब्सिडी</div>
+              <div style="font-size:22px; font-weight:700; color:#166534; margin-top:6px;">मात्र 10% से 30% अपनी जेब से खर्च!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 4 (19.0s - 25.2s): NET PROFIT PER ACRE -->
+      <div class="stage-scene" id="dripScene4" data-start="19.0" data-duration="6.2">
+        <div class="active-card-wrapper">
+          <div class="category-pill">
+            <span class="pulse-node"></span>
+            <span>#04 Profit • शुद्ध बचत व मुनाफा</span>
+          </div>
+          <div class="main-tech-card">
+            <h1 class="tech-card-title">1 एकड़ में कितना फायदा?</h1>
+            <p class="tech-card-sub">कम लागत, ज्यादा पैदावार और बंपर शुद्ध लाभ:</p>
+            <div class="profit-banner-pro">
+              <div class="profit-sublabel">सालाना अतिरिक्त शुद्ध मुनाफा</div>
+              <div class="profit-huge-num">₹2,50,000 - ₹3,50,000</div>
+            </div>
+            <div style="display:flex; justify-content:space-around; margin-top:16px;">
+              <span style="font-size:24px; font-weight:700; color:#065f46;">💧 बिजली बचत: 50%</span>
+              <span style="font-size:24px; font-weight:700; color:#d97706;">⚡ फसल तैयार: 15 दिन पहले</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 5 (25.2s - 30.0s): OUTRO & CTA -->
+      <div class="stage-scene" id="dripScene5" data-start="25.2" data-duration="4.8">
+        <div class="active-card-wrapper">
+          <div class="category-pill">
+            <span class="pulse-node"></span>
+            <span>#05 Action • किसान बदलेगा</span>
+          </div>
+          <div class="main-tech-card" style="text-align:center;">
+            <h1 class="tech-card-title" style="margin-bottom:8px;">आधुनिक खेती अपनाएं, लखपति बनें!</h1>
+            <p class="tech-card-sub">ड्रिप लगाएं • पानी बचाएं • मुनाफा बढ़ाएं</p>
+            
+            <div style="background:#f0fdf4; border-radius:20px; padding:20px; margin-top:14px; text-align:left;">
+              <div style="font-size:24px; font-weight:800; color:#064e3b; margin-bottom:6px;">✓ 90% तक सरकारी अनुदान का लाभ लें</div>
+              <div style="font-size:24px; font-weight:800; color:#064e3b; margin-bottom:6px;">✓ पानी, खाद और मजदूरी की भारी बचत</div>
+              <div style="font-size:24px; font-weight:800; color:#064e3b;">✓ आज ही अपने ब्लॉक कृषि अधिकारी से संपर्क करें</div>
+            </div>
+
+            <div class="pro-cta-btn">
+              <span>फॉलो करें • किसान बदलेगा</span>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CAROUSEL DOTS -->
+    <div class="carousel-nav-dots">
+      <div class="d-pill" id="dpill1"></div>
+      <div class="d-pill" id="dpill2"></div>
+      <div class="d-pill" id="dpill3"></div>
+      <div class="d-pill" id="dpill4"></div>
+      <div class="d-pill" id="dpill5"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM PRESENTER & CAPTIONS -->
+  <div class="bottom-dock">
+    <div class="smart-avatar-box">
+      <svg width="210" height="210" viewBox="0 0 120 120" fill="none">
+        <path d="M25 35 C 25 15, 95 15, 95 35 C 95 48, 25 48, 25 35 Z" fill="#10b981"/>
+        <path d="M30 26 C 45 12, 75 12, 90 26" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+        <rect x="22" y="32" width="76" height="10" rx="5" fill="#047857"/>
+        <rect x="35" y="38" width="50" height="42" rx="12" fill="#fed7aa"/>
+        <circle cx="48" cy="52" r="4" fill="#1f2937"/>
+        <circle cx="72" cy="52" r="4" fill="#1f2937"/>
+        <path d="M42 66 Q 60 72 60 63 Q 60 72 78 66 Q 84 63 80 60 Q 60 64 60 60 Q 60 64 40 60 Q 36 63 42 66 Z" fill="#1f2937"/>
+        <rect x="30" y="78" width="60" height="42" rx="14" fill="#047857"/>
+        <rect x="36" y="84" width="48" height="36" rx="8" fill="#10b981"/>
+        <rect x="18" y="82" width="16" height="28" rx="8" fill="#047857"/>
+        <circle cx="26" cy="112" r="8" fill="#fed7aa"/>
+      </svg>
+    </div>
+
+    <div class="live-caption-box">
+      <div class="caption-phrase" id="dCap1" data-start="0.0" data-duration="7.0">
+        ड्रिप इरिगेशन से <span class="glow-cyan">70% पानी की बचत</span> और <span class="glow-amber">50% अधिक पैदावार!</span>
+      </div>
+      <div class="caption-phrase" id="dCap2" data-start="7.0" data-duration="5.8">
+        वेंचुरी तकनीक से <span class="glow-green">100% सटीक खाद</span> सीधे पौधों की जड़ों में!
+      </div>
+      <div class="caption-phrase" id="dCap3" data-start="12.8" data-duration="6.2">
+        सरकार दे रही है <span class="glow-amber">70% से 90% तक सब्सिडी</span> पीएम कृषि योजना में!
+      </div>
+      <div class="caption-phrase" id="dCap4" data-start="19.0" data-duration="6.2">
+        प्रति एकड़ <span class="glow-green">3.5 लाख तक</span> का अतिरिक्त शुद्ध मुनाफा!
+      </div>
+      <div class="caption-phrase" id="dCap5" data-start="25.2" data-duration="4.8">
+        स्मार्ट खेती टिप्स के लिए <span class="glow-cyan">किसान बदलेगा</span> को अभी फॉलो करें!
+      </div>
+    </div>
+  </div>
+
+  <!-- CHOREOGRAPHY SCRIPT -->
+  <script>
+    // 1. SCENE 1
+    gm.timeline('#dripScene1')
+      .from('#dripScene1 .category-pill', { y: -30, opacity: 0, scale: 0.85, ease: 'back.out(1.6)', duration: 0.6 }, 0.1)
+      .from('#dripScene1 .main-tech-card', { y: 100, opacity: 0, scale: 0.9, rotateX: 12, ease: 'expo.out', duration: 0.8 }, 0.2)
+      .from('#dripScene1 .stat-pill', { y: 40, opacity: 0, stagger: 0.15, ease: 'back.out(1.5)', duration: 0.7 }, 0.5)
+      .to('#dripScene1', { x: -1080, opacity: 0, rotate: -4, ease: 'power3.in', duration: 0.5 }, 6.5);
+
+    // 2. SCENE 2
+    gm.timeline('#dripScene2')
+      .from('#dripScene2 .category-pill', { y: -30, opacity: 0, ease: 'back.out(1.6)', duration: 0.6 }, 0.0)
+      .from('#dripScene2 .main-tech-card', { x: 1080, opacity: 0, rotate: 6, ease: 'expo.out', duration: 0.75 }, 0.1)
+      .from('#dripScene2 .drip-tech-diagram', { x: 50, opacity: 0, stagger: 0.18, ease: 'power3.out', duration: 0.65 }, 0.3)
+      .to('#dripScene2', { x: -1080, opacity: 0, rotate: -4, ease: 'power3.in', duration: 0.5 }, 5.3);
+
+    // 3. SCENE 3
+    gm.timeline('#dripScene3')
+      .from('#dripScene3 .category-pill', { y: -30, opacity: 0, ease: 'back.out(1.6)', duration: 0.6 }, 0.0)
+      .from('#dripScene3 .main-tech-card', { x: 1080, opacity: 0, rotate: 6, ease: 'expo.out', duration: 0.75 }, 0.1)
+      .to('#dripScene3', { x: -1080, opacity: 0, rotate: -4, ease: 'power3.in', duration: 0.5 }, 5.7);
+
+    // 4. SCENE 4
+    gm.timeline('#dripScene4')
+      .from('#dripScene4 .category-pill', { y: -30, opacity: 0, ease: 'back.out(1.6)', duration: 0.6 }, 0.0)
+      .from('#dripScene4 .main-tech-card', { x: 1080, opacity: 0, rotate: 6, ease: 'expo.out', duration: 0.75 }, 0.1)
+      .from('#dripScene4 .profit-banner-pro', { scale: 0.75, opacity: 0, ease: 'back.out(1.8)', duration: 0.8 }, 0.3)
+      .to('#dripScene4', { x: -1080, opacity: 0, rotate: -4, ease: 'power3.in', duration: 0.5 }, 5.7);
+
+    // 5. SCENE 5
+    gm.timeline('#dripScene5')
+      .from('#dripScene5 .category-pill', { y: -30, opacity: 0, ease: 'back.out(1.6)', duration: 0.6 }, 0.0)
+      .from('#dripScene5 .main-tech-card', { y: 80, opacity: 0, scale: 0.88, ease: 'back.out(1.5)', duration: 0.8 }, 0.1)
+      .from('#dripScene5 .pro-cta-btn', { scale: 0.6, opacity: 0, ease: 'back.out(2.0)', duration: 0.7 }, 0.4);
+
+    // CAROUSEL DOTS ACTIVE STATE
+    gm.onFrame((t) => {
+      const pills = [
+        document.getElementById('dpill1'),
+        document.getElementById('dpill2'),
+        document.getElementById('dpill3'),
+        document.getElementById('dpill4'),
+        document.getElementById('dpill5'),
+      ];
+      let activeIdx = 0;
+      if (t >= 25.2) activeIdx = 4;
+      else if (t >= 19.0) activeIdx = 3;
+      else if (t >= 12.8) activeIdx = 2;
+      else if (t >= 7.0) activeIdx = 1;
+
+      pills.forEach((p, idx) => {
+        if (p) {
+          if (idx === activeIdx) p.classList.add('active');
+          else p.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
