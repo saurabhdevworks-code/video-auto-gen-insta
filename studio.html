@@ -4,11 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reel Studio — AI Video Maker</title>
+<!-- GOOGLE FONTS (Requested English & Hindi Font Suite) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;700;800;900&family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Mukta:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;700;800;900&family=Arya:wght@400;700&family=Baloo+2:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Hind:wght@400;600;700&family=Kalam:wght@400;700&family=Khand:wght@400;600;700&family=Mukta:wght@400;600;700;800&family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800;900&family=Urbanist:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
 
 <style>
+  @font-face {
+    font-family: 'AMS Ganesha';
+    src: local('AMS Ganesha'), local('AMSGanesha'), local('AMS-Ganesha'), local('AMS Ganesha Regular'),
+         url('fonts/AMS_Ganesha.ttf') format('truetype');
+    font-weight: 400 900;
+    font-display: swap;
+  }
+
   @font-face {
     font-family: 'Pravah';
     src: url('fonts/Pravah.ttf') format('truetype');
@@ -332,6 +342,27 @@
   }
 
   /* FONT PREVIEW CARDS (WITH LIVE TEXT SHOW) */
+  .font-filter-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--panel-border);
+    color: var(--text-secondary);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .font-filter-btn:hover {
+    color: var(--text-primary);
+    border-color: #3b455c;
+  }
+  .font-filter-btn.active {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
   .font-preview-list {
     display: flex;
     flex-direction: column;
@@ -696,59 +727,198 @@
             <span class="desc">Type any word to test live</span>
           </label>
           <input type="text" class="input-text" id="fontTestInput" value="किसान बदलेगा — बंपर मुनाफा!">
+          
+          <div class="preset-chips" style="margin-top:6px;">
+            <span class="chip" onclick="setFontSampleText('किसान बदलेगा — बंपर मुनाफा!')">🇮🇳 हिंदी टेस्ट</span>
+            <span class="chip" onclick="setFontSampleText('Kisan Badlega — 4X Super Reel')">🇬🇧 English Test</span>
+            <span class="chip" onclick="setFontSampleText('₹150-200 प्रति किलो मंडी भाव')">💰 Rate Text</span>
+          </div>
+        </div>
+
+        <!-- CATEGORY FILTER CHIPS -->
+        <div style="display:flex; gap:8px; margin: 4px 0 12px 0;">
+          <button class="font-filter-btn active" data-filter="all">All Fonts (15)</button>
+          <button class="font-filter-btn" data-filter="hindi">🇮🇳 Hindi Fonts (9)</button>
+          <button class="font-filter-btn" data-filter="english">🇬🇧 English Fonts (6)</button>
         </div>
 
         <div class="font-preview-list">
-          <!-- Pravah -->
-          <div class="font-card selected" data-font="Pravah">
+
+          <!-- ================= HINDI FONTS (9) ================= -->
+          <div class="font-section-title font-item-hindi" style="font-size:11px; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; padding:4px 0;">
+            🇮🇳 Hindi Devanagari Fonts (9)
+          </div>
+
+          <!-- 1. AMS Ganesha -->
+          <div class="font-card font-item-hindi" data-font="AMS Ganesha" data-weight="700">
             <div class="font-card-meta">
-              <span class="font-name">1. Pravah (Original Authentic)</span>
-              <span class="font-badge">Active</span>
+              <span class="font-name">1. AMS Ganesha</span>
+              <span class="font-category-tag" style="font-size:10px; color:#f59e0b; background:rgba(245,158,11,0.12); padding:2px 6px; border-radius:4px;">Calligraphy / Headline</span>
             </div>
-            <div class="font-sample-display font-sample-target" style="font-family:'Pravah', sans-serif; font-weight:900;">
+            <div class="font-sample-display font-sample-target" style="font-family:'AMS Ganesha', 'Kalam', 'Pravah', cursive, sans-serif; font-weight:700;">
               किसान बदलेगा — बंपर मुनाफा!
             </div>
           </div>
 
-          <!-- Anek Devanagari -->
-          <div class="font-card" data-font="Anek Devanagari">
+          <!-- 2. Poppins (Hindi) -->
+          <div class="font-card font-item-hindi" data-font="Poppins" data-weight="700">
             <div class="font-card-meta">
-              <span class="font-name">2. Anek Devanagari (Modern Geometric)</span>
+              <span class="font-name">2. Poppins (हिंदी)</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Modern Rounded</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'Poppins', sans-serif; font-weight:700;">
+              किसान बदलेगा — बंपर मुनाफा!
+            </div>
+          </div>
+
+          <!-- 3. Hind Bold -->
+          <div class="font-card font-item-hindi" data-font="Hind" data-weight="700">
+            <div class="font-card-meta">
+              <span class="font-name">3. Hind Bold</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Strong Display</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'Hind', sans-serif; font-weight:700;">
+              किसान बदलेगा — बंपर मुनाफा!
+            </div>
+          </div>
+
+          <!-- 4. Mukta -->
+          <div class="font-card font-item-hindi" data-font="Mukta" data-weight="800">
+            <div class="font-card-meta">
+              <span class="font-name">4. Mukta</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Clean Versatile</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'Mukta', sans-serif; font-weight:800;">
+              किसान बदलेगा — बंपर मुनाफा!
+            </div>
+          </div>
+
+          <!-- 5. Khand -->
+          <div class="font-card font-item-hindi" data-font="Khand" data-weight="700">
+            <div class="font-card-meta">
+              <span class="font-name">5. Khand</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Condensed Punchy</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'Khand', sans-serif; font-weight:700; letter-spacing:0.5px;">
+              किसान बदलेगा — बंपर मुनाफा!
+            </div>
+          </div>
+
+          <!-- 6. Baloo -->
+          <div class="font-card font-item-hindi" data-font="Baloo 2" data-weight="800">
+            <div class="font-card-meta">
+              <span class="font-name">6. Baloo</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Friendly Bouncy</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'Baloo 2', cursive, sans-serif; font-weight:800;">
+              किसान बदलेगा — बंपर मुनाफा!
+            </div>
+          </div>
+
+          <!-- 7. Kalam -->
+          <div class="font-card font-item-hindi" data-font="Kalam" data-weight="700">
+            <div class="font-card-meta">
+              <span class="font-name">7. Kalam</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Handwritten Organic</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'Kalam', cursive, sans-serif; font-weight:700;">
+              किसान बदलेगा — बंपर मुनाफा!
+            </div>
+          </div>
+
+          <!-- 8. Arya -->
+          <div class="font-card font-item-hindi" data-font="Arya" data-weight="700">
+            <div class="font-card-meta">
+              <span class="font-name">8. Arya</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Editorial Elegant</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'Arya', sans-serif; font-weight:700;">
+              किसान बदलेगा — बंपर मुनाफा!
+            </div>
+          </div>
+
+          <!-- 9. Anek Devanagari -->
+          <div class="font-card font-item-hindi selected" data-font="Anek Devanagari" data-weight="800">
+            <div class="font-card-meta">
+              <span class="font-name">9. Anek Devanagari</span>
+              <span class="font-badge">Active</span>
             </div>
             <div class="font-sample-display font-sample-target" style="font-family:'Anek Devanagari', sans-serif; font-weight:800;">
               किसान बदलेगा — बंपर मुनाफा!
             </div>
           </div>
 
-          <!-- Mukta -->
-          <div class="font-card" data-font="Mukta">
+          <!-- ================= ENGLISH FONTS (6) ================= -->
+          <div class="font-section-title font-item-english" style="font-size:11px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:0.08em; padding:12px 0 4px 0; margin-top:8px; border-top:1px solid var(--panel-border);">
+            🇬🇧 English Fonts (6)
+          </div>
+
+          <!-- 1. Poppins -->
+          <div class="font-card font-item-english" data-font="Poppins" data-weight="700">
             <div class="font-card-meta">
-              <span class="font-name">3. Mukta (Clean Sans)</span>
+              <span class="font-name">1. Poppins</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Google Geometric</span>
             </div>
-            <div class="font-sample-display font-sample-target" style="font-family:'Mukta', sans-serif; font-weight:700;">
-              किसान बदलेगा — बंपर मुनाफा!
+            <div class="font-sample-display font-sample-target" style="font-family:'Poppins', sans-serif; font-weight:700;">
+              Kisan Badlega — 4X Super Reel
             </div>
           </div>
 
-          <!-- Space Grotesk -->
-          <div class="font-card" data-font="Space Grotesk">
+          <!-- 2. Google Sans -->
+          <div class="font-card font-item-english" data-font="Google Sans" data-weight="700">
             <div class="font-card-meta">
-              <span class="font-name">4. Space Grotesk (Tech Editorial)</span>
+              <span class="font-name">2. Google Sans</span>
+              <span class="font-category-tag" style="font-size:10px; color:#3b82f6; background:rgba(59,130,246,0.12); padding:2px 6px; border-radius:4px;">Official Google Font</span>
             </div>
-            <div class="font-sample-display font-sample-target" style="font-family:'Space Grotesk', sans-serif; font-weight:700;">
-              Kisan Badlega — 4X Profit!
+            <div class="font-sample-display font-sample-target" style="font-family:'Google Sans', sans-serif; font-weight:700;">
+              Kisan Badlega — 4X Super Reel
             </div>
           </div>
 
-          <!-- Bebas Neue -->
-          <div class="font-card" data-font="Bebas Neue">
+          <!-- 3. Google Outfit -->
+          <div class="font-card font-item-english" data-font="Outfit" data-weight="700">
             <div class="font-card-meta">
-              <span class="font-name">5. Bebas Neue (Punchy Headline)</span>
+              <span class="font-name">3. Outfit</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Branded Editorial</span>
             </div>
-            <div class="font-sample-display font-sample-target" style="font-family:'Bebas Neue', sans-serif; letter-spacing:1px;">
-              KISAN BADLEGA — 4X SUPER REEL
+            <div class="font-sample-display font-sample-target" style="font-family:'Outfit', sans-serif; font-weight:700;">
+              Kisan Badlega — 4X Super Reel
             </div>
           </div>
+
+          <!-- 4. Plus Jakarta Sans -->
+          <div class="font-card font-item-english" data-font="Plus Jakarta Sans" data-weight="700">
+            <div class="font-card-meta">
+              <span class="font-name">4. Plus Jakarta Sans</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Clean Modern Tech</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'Plus Jakarta Sans', sans-serif; font-weight:700;">
+              Kisan Badlega — 4X Super Reel
+            </div>
+          </div>
+
+          <!-- 5. DM Sans -->
+          <div class="font-card font-item-english" data-font="DM Sans" data-weight="700">
+            <div class="font-card-meta">
+              <span class="font-name">5. DM Sans</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Low-Contrast Geometric</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'DM Sans', sans-serif; font-weight:700;">
+              Kisan Badlega — 4X Super Reel
+            </div>
+          </div>
+
+          <!-- 6. Urbanist -->
+          <div class="font-card font-item-english" data-font="Urbanist" data-weight="700">
+            <div class="font-card-meta">
+              <span class="font-name">6. Urbanist</span>
+              <span class="font-category-tag" style="font-size:10px; color:var(--text-muted); background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px;">Neo-Grotesque Aesthetic</span>
+            </div>
+            <div class="font-sample-display font-sample-target" style="font-family:'Urbanist', sans-serif; font-weight:700;">
+              Kisan Badlega — 4X Super Reel
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -833,13 +1003,44 @@
   const fontTestInput = document.getElementById('fontTestInput');
   const fontSamples = document.querySelectorAll('.font-sample-target');
 
+  function setFontSampleText(text) {
+    fontTestInput.value = text;
+    fontSamples.forEach(el => el.textContent = text);
+  }
+
   fontTestInput.addEventListener('input', (e) => {
     const text = e.target.value || 'किसान बदलेगा — बंपर मुनाफा!';
     fontSamples.forEach(el => el.textContent = text);
   });
 
+  // FONT CATEGORY FILTER
+  const fontFilterBtns = document.querySelectorAll('.font-filter-btn');
+  fontFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      fontFilterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      const hindiItems = document.querySelectorAll('.font-item-hindi');
+      const englishItems = document.querySelectorAll('.font-item-english');
+
+      if (filter === 'all') {
+        hindiItems.forEach(el => el.style.display = '');
+        englishItems.forEach(el => el.style.display = '');
+      } else if (filter === 'hindi') {
+        hindiItems.forEach(el => el.style.display = '');
+        englishItems.forEach(el => el.style.display = 'none');
+      } else if (filter === 'english') {
+        hindiItems.forEach(el => el.style.display = 'none');
+        englishItems.forEach(el => el.style.display = '');
+      }
+    });
+  });
+
   // FONT SELECTION
-  let currentFont = 'Pravah';
+  let currentFont = 'Anek Devanagari';
+  let currentFontWeight = '800';
+
   document.querySelectorAll('.font-card').forEach(card => {
     card.addEventListener('click', () => {
       document.querySelectorAll('.font-card').forEach(c => {
@@ -854,6 +1055,7 @@
       badge.textContent = 'Active';
       meta.appendChild(badge);
       currentFont = card.dataset.font;
+      currentFontWeight = card.dataset.weight || '700';
       applyToIframe();
     });
   });
@@ -933,8 +1135,13 @@
         logoImgs.forEach(img => img.src = customLogoDataUrl);
       }
 
-      // Font Family
-      doc.body.style.fontFamily = `'${currentFont}', 'Pravah', 'Anek Devanagari', 'Mukta', 'Inter', sans-serif`;
+      // Font Family & Weight
+      doc.body.style.fontFamily = `'${currentFont}', sans-serif`;
+      const titles = doc.querySelectorAll('.brand-title, .card-hero-title, .kinetic-caption-text');
+      titles.forEach(el => {
+        el.style.fontFamily = `'${currentFont}', sans-serif`;
+        if (currentFontWeight) el.style.fontWeight = currentFontWeight;
+      });
 
       // Scene 1 Title
       const scene1Title = doc.querySelector('.card-hero-title');
