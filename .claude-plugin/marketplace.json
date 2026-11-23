@@ -1,0 +1,15 @@
+{
+  "name": "givemotion",
+  "description": "givemotion: your AI agent makes motion graphics and videos, and edits them exactly (free, MIT).",
+  "owner": {
+    "name": "Leonardo Grigorio",
+    "url": "https://github.com/leonardogrig"
+  },
+  "plugins": [
+    {
+      "name": "givemotion",
+      "source": "./",
+      "description": "Skill pack for making, checking and rendering videos with givemotion."
+    }
+  ]
+}
