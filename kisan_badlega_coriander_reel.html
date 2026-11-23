@@ -48,8 +48,8 @@
     --c-sage-soft: #83A56D;
     --c-cream-pale: #E5EDDE;
 
-    --bg: #0E2010;
-    --grid-line: rgba(131, 165, 109, 0.10);
+    --bg: #1e3a1e;
+    --grid-line: rgba(255, 255, 255, 0.15);
     --card-bg: #ffffff;
     --card-border: #E5EDDE;
     --green-dark: #253C1B;
@@ -67,15 +67,14 @@
   }
 
   body {
-    background-color: #0E2010;
+    background-color: var(--bg);
     background-image: 
-      radial-gradient(circle at 75% 32%, rgba(131, 165, 109, 0.32) 0%, transparent 48%),
-      radial-gradient(circle at 45% 55%, rgba(91, 127, 73, 0.28) 0%, transparent 62%),
-      radial-gradient(circle at 25% 78%, rgba(62, 91, 46, 0.38) 0%, transparent 52%),
-      linear-gradient(180deg, #0E2010 0%, #253C1B 32%, #3E5B2E 68%, #0E2010 100%),
       linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
-      linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px),
+      url('kisan_bg.jpg');
+    background-size: 36px 36px, 36px 36px, cover;
+    background-position: 0 0, 0 0, center center;
+    background-repeat: repeat, repeat, no-repeat;
     color: #ffffff;
     font-family: 'Pravah', 'pravah', 'Anek Devanagari', 'Mukta', 'Inter', system-ui, -apple-system, sans-serif;
     margin: 0;
