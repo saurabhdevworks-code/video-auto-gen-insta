@@ -8,11 +8,11 @@ import edge_tts
 # Yahan apni script likhiye:
 # format: (output_filename, text_to_speak)
 SCRIPT = [
-    ("voice_1.mp3", "Ye teen secret websites tumse sab chhupate hain!"),
-    ("voice_2.mp3", "Number ek: OverAPI! Saari cheat sheets ek jagah."),
-    ("voice_3.mp3", "Number do: Roadmap dot sh! Step by step learning path."),
-    ("voice_4.mp3", "Number teen: DevDocs dot io! Saare docs offline."),
-    ("voice_5.mp3", "Abhi save kar lo aur follow karo!")
+    ("audio/voice_1.mp3", "Ye teen secret websites tumse sab chhupate hain!"),
+    ("audio/voice_2.mp3", "Number ek: OverAPI! Saari cheat sheets ek jagah."),
+    ("audio/voice_3.mp3", "Number do: Roadmap dot sh! Step by step learning path."),
+    ("audio/voice_4.mp3", "Number teen: DevDocs dot io! Saare docs offline."),
+    ("audio/voice_5.mp3", "Abhi save kar lo aur follow karo!")
 ]
 
 # Available voices:

@@ -1,0 +1,68 @@
+/* Secret Dev Hacks — Brand Kit */
+:root {
+  --bg: #ede4d6;
+  --grid-line: rgba(160, 140, 120, 0.2);
+  --card-bg: #ffffff;
+  --card-border: #e2d6c5;
+  --red: #a33025;
+  --red-accent: #dc2626;
+  --red-bg: rgba(163, 48, 37, 0.1);
+  --text-dark: #1e1e1e;
+  --text-muted: #6b645b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
+  background-size: 36px 36px;
+  color: var(--text-dark);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 10px;
+  background: rgba(0, 0, 0, 0.08);
+  z-index: 200;
+}
+.progress-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--red), #ef4444);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+  animation: progressFill var(--duration, 15s) linear forwards;
+}
+@keyframes progressFill { to { width: 100%; } }
+
+.top-header {
+  position: absolute;
+  top: 90px; left: 0; right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 100;
+}
+.header-badge {
+  background: var(--text-dark);
+  color: #ffffff;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.header-handle {
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-muted);
+}

@@ -19,7 +19,7 @@ import edge_tts
 from generate_gemini_voices import synthesize as gemini_tts, fit_tempo
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-OUT_DIR = os.path.join("out", "daily")
+OUT_DIR = os.path.join("output", "kisan-badlega", "daily")
 
 CURATED_TOPICS = [
     {
@@ -96,7 +96,7 @@ async def edge_fallback(txt: str, fn: str, max_sec: float):
     fit_tempo(fn, max_sec)
 
 def build_html(topic: dict, voice_files: list[str], out_html: str):
-    with open("kisan_pro_master_template.html", "r", encoding="utf-8") as f:
+    with open("brands/kisan-badlega/pro-master-template.html", "r", encoding="utf-8") as f:
         html = f.read()
 
     replacements = {

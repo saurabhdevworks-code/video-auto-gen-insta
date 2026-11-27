@@ -1,0 +1,102 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30">
+<head>
+<meta charset="utf-8">
+<title>{{data.title|Secret Dev Hacks — Listicle Reel}}</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  body { --duration: 14s; }
+  .center-stage {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 250px 80px 140px;
+    text-align: center;
+  }
+  .vault-card {
+    width: 100%;
+    background: var(--card-bg);
+    border: 3px solid var(--card-border);
+    border-radius: 32px;
+    padding: 68px 52px;
+    box-shadow: 0 24px 60px rgba(30, 30, 30, 0.10);
+  }
+  .stamp {
+    display: inline-block;
+    border: 4px solid var(--red-accent);
+    color: var(--red-accent);
+    background: var(--red-bg);
+    padding: 10px 28px;
+    border-radius: 14px;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    margin-bottom: 30px;
+    transform: rotate(-3deg);
+  }
+  .num-tag {
+    display: inline-block;
+    background: var(--red);
+    color: #ffffff;
+    padding: 10px 26px;
+    border-radius: 999px;
+    font-size: 28px; font-weight: 800;
+    margin-bottom: 26px;
+  }
+  h1 { font-size: 68px; line-height: 1.15; margin: 0 0 22px; color: var(--text-dark); }
+  p  { font-size: 36px; line-height: 1.45; margin: 0; color: var(--text-muted); font-weight: 600; }
+</style>
+<script type="application/json" id="gm-data">
+{
+  "title": "Secret Dev Hacks — Listicle Reel",
+  "badge": "Secret Websites for Developers",
+  "handle": "@secretdevhacks",
+  "hookStamp": "TOP SECRET",
+  "hookTitle": "3 Websites Every Dev Needs",
+  "hookSub": "Save this before you forget.",
+  "item1Num": "#1",
+  "item1Title": "OverAPI.com",
+  "item1Desc": "All programming cheat sheets in one place.",
+  "item2Num": "#2",
+  "item2Title": "Roadmap.sh",
+  "item2Desc": "Step-by-step developer learning paths."
+}
+</script>
+</head>
+<body>
+  <div class="progress-bar-container"><div class="progress-bar"></div></div>
+  <gm-include src="parts/header.html" badge="{{data.badge|Secret Websites for Developers}}" handle="{{data.handle|@secretdevhacks}}"></gm-include>
+
+  <main data-sequence data-transition="fade 0.45">
+    <section class="scene" data-duration="4.0" data-camera="push 1.04">
+      <div class="center-stage">
+        <div class="vault-card" data-enter="pop 0.5">
+          <div class="stamp">{{data.hookStamp|TOP SECRET}}</div>
+          <h1>{{data.hookTitle|3 Websites Every Dev Needs}}</h1>
+          <p data-enter="fade 0.5 0.3">{{data.hookSub|Save this before you forget.}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-duration="5.0" data-camera="push 1.03">
+      <div class="center-stage">
+        <div class="vault-card" data-enter="slide-up 0.5">
+          <div class="num-tag">{{data.item1Num|#1}}</div>
+          <h1>{{data.item1Title|OverAPI.com}}</h1>
+          <p data-enter="fade 0.5 0.3">{{data.item1Desc|All programming cheat sheets in one place.}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-duration="5.0" data-camera="push 1.03">
+      <div class="center-stage">
+        <div class="vault-card" data-enter="slide-up 0.5">
+          <div class="num-tag">{{data.item2Num|#2}}</div>
+          <h1>{{data.item2Title|Roadmap.sh}}</h1>
+          <p data-enter="fade 0.5 0.3">{{data.item2Desc|Step-by-step developer learning paths.}}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

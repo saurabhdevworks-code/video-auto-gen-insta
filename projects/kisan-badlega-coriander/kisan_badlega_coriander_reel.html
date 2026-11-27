@@ -4,29 +4,19 @@
 <meta charset="utf-8">
 <title>Kisan Badlega - Off Season Coriander Farming</title>
 
-<!-- GOOGLE FONTS & DEVANAGARI TYPOGRAPHY (Complete Hindi & English Font Suite) -->
+<!-- GOOGLE FONTS & DEVANAGARI TYPOGRAPHY (Ek Type: Anek Devanagari & Mukta) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;700;800;900&family=Arya:wght@400;700&family=Baloo+2:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Hind:wght@400;600;700&family=Kalam:wght@400;700&family=Khand:wght@400;600;700&family=Mukta:wght@400;600;700;800&family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800;900&family=Urbanist:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700;800;900&family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-  /* 0. AMS Ganesha (System / Local TTF) */
-  @font-face {
-    font-family: 'AMS Ganesha';
-    src: local('AMS Ganesha'), local('AMSGanesha'), local('AMS-Ganesha'), local('AMS Ganesha Regular'),
-         url('fonts/AMS_Ganesha.ttf') format('truetype');
-    font-weight: 400 900;
-    font-display: swap;
-  }
-
   /* 1. Pravah (Adobe Fonts / Local System / Local TTF) */
   @font-face {
     font-family: 'Pravah';
     src: local('Pravah'), local('pravah'), local('Pravah-Regular'), local('Pravah Bold'),
-         url('fonts/Pravah.ttf') format('truetype'),
-         url('fonts/Pravah.otf') format('opentype'),
-         url('fonts/Pravah.woff2') format('woff2');
+         url('../../assets/fonts/Pravah.ttf') format('truetype'),
+         url('../../assets/fonts/Pravah.otf') format('opentype'),
+         url('../../assets/fonts/Pravah.woff2') format('woff2');
     font-weight: 400 900;
     font-display: swap;
   }
@@ -34,7 +24,7 @@
   /* 2. Anek Devanagari (Google Fonts / Ek Type) */
   @font-face {
     font-family: 'Anek Devanagari';
-    src: url('fonts/AnekDevanagari.ttf') format('truetype'),
+    src: url('../../assets/fonts/AnekDevanagari.ttf') format('truetype'),
          local('Anek Devanagari'), local('AnekDevanagari');
     font-weight: 100 900;
     font-display: swap;
@@ -43,32 +33,24 @@
   /* 3. Mukta (Google Fonts / Ek Type) */
   @font-face {
     font-family: 'Mukta';
-    src: url('fonts/Mukta-Bold.ttf') format('truetype'),
+    src: url('../../assets/fonts/Mukta-Bold.ttf') format('truetype'),
          local('Mukta-Bold'), local('Mukta');
     font-weight: 600 800;
     font-display: swap;
   }
 
   :root {
-    /* Avocado Palette from Reference */
-    --c-dark-forest: #0E2010;
-    --c-moss-deep: #253C1B;
-    --c-forest-rich: #3E5B2E;
-    --c-leaf-vibrant: #5B7F49;
-    --c-sage-soft: #83A56D;
-    --c-cream-pale: #E5EDDE;
-
-    --bg: #1e3a1e;
-    --grid-line: rgba(255, 255, 255, 0.15);
+    --bg: #f5f0e6;
+    --grid-line: rgba(34, 197, 94, 0.16);
     --card-bg: #ffffff;
-    --card-border: #E5EDDE;
-    --green-dark: #253C1B;
-    --green-main: #3E5B2E;
-    --green-light: #E5EDDE;
+    --card-border: #e2dbcb;
+    --green-dark: #15803d;
+    --green-main: #16a34a;
+    --green-light: #dcfce7;
     --gold: #b45309;
     --gold-accent: #f59e0b;
     --gold-light: #fef3c7;
-    --text-dark: #0E2010;
+    --text-dark: #142016;
     --text-muted: #57655a;
   }
 
@@ -80,12 +62,9 @@
     background-color: var(--bg);
     background-image: 
       linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
-      linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px),
-      url('kisan_bg.jpg');
-    background-size: 36px 36px, 36px 36px, cover;
-    background-position: 0 0, 0 0, center center;
-    background-repeat: repeat, repeat, no-repeat;
-    color: #ffffff;
+      linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+    color: var(--text-dark);
     font-family: 'Pravah', 'pravah', 'Anek Devanagari', 'Mukta', 'Inter', system-ui, -apple-system, sans-serif;
     margin: 0;
     width: 1080px;
@@ -143,7 +122,7 @@
   .header-divider {
     width: 4px;
     height: 52px;
-    background: #5B7F49;
+    background: var(--green-main);
     border-radius: 2px;
   }
   .header-titles {
@@ -154,15 +133,14 @@
   .brand-title {
     font-size: 38px;
     font-weight: 900;
-    color: #ffffff;
+    color: #142016;
     letter-spacing: -0.01em;
     line-height: 1.1;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
   }
   .brand-handle {
     font-size: 24px;
     font-weight: 700;
-    color: #83A56D;
+    color: #15803d;
     letter-spacing: 0.02em;
     margin-top: 2px;
   }
@@ -219,22 +197,21 @@
     position: absolute;
     width: 820px;
     height: 800px;
-    background: rgba(229, 237, 222, 0.16);
-    backdrop-filter: blur(8px);
-    border: 2px solid rgba(131, 165, 109, 0.35);
+    background: rgba(255, 255, 255, 0.65);
+    border: 2px solid rgba(226, 219, 203, 0.7);
     border-radius: 34px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
     pointer-events: none;
     z-index: 10;
   }
   .peeking-left {
     transform: translateX(-80px) scale(0.91);
-    opacity: 0.55;
+    opacity: 0.42;
     filter: blur(1.5px);
   }
   .peeking-right {
     transform: translateX(80px) scale(0.91);
-    opacity: 0.55;
+    opacity: 0.42;
     filter: blur(1.5px);
   }
 
@@ -253,20 +230,20 @@
     align-items: center;
     gap: 12px;
     background: #ffffff;
-    border: 2px solid #E5EDDE;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    border: 2px solid var(--card-border);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
     border-radius: 999px;
     padding: 10px 28px;
     font-size: 24px;
     font-weight: 800;
-    color: #253C1B;
+    color: var(--green-dark);
     margin-bottom: 20px;
   }
   .pill-dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #5B7F49;
+    background: var(--green-main);
   }
 
   /* Main Active Card (Reference Style with Right Border Accent) */
@@ -275,9 +252,9 @@
     background: var(--card-bg);
     border-radius: 32px;
     padding: 44px 50px;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35), 0 4px 18px rgba(0, 0, 0, 0.12);
-    border: 2.5px solid #E5EDDE;
-    border-right: 9px solid var(--card-accent, #3E5B2E);
+    box-shadow: 0 30px 60px rgba(50, 80, 50, 0.12), 0 4px 18px rgba(0, 0, 0, 0.04);
+    border: 2.5px solid var(--card-border);
+    border-right: 9px solid var(--card-accent, var(--green-main));
     position: relative;
   }
   .card-hero-title {
@@ -309,14 +286,14 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: rgba(229, 237, 222, 0.35);
+    background: #cbd5e1;
     transition: all 0.3s ease;
   }
   .carousel-dot.active {
     width: 44px;
     border-radius: 999px;
-    background: #83A56D;
-    box-shadow: 0 4px 12px rgba(131, 165, 109, 0.55);
+    background: var(--green-main);
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.4);
   }
 
   /* Comparison Grid (Scene 1) */
@@ -532,27 +509,27 @@
     font-size: 44px;
     font-weight: 900;
     line-height: 1.35;
-    color: #ffffff;
+    color: #142016;
     margin: 0;
-    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
     text-wrap: balance;
   }
   .highlight-green {
-    color: #83A56D;
+    color: var(--green-main);
     font-weight: 900;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 1px 2px rgba(22, 163, 74, 0.2);
   }
   .highlight-gold {
-    color: #facc15;
+    color: #b45309;
     font-weight: 900;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 1px 2px rgba(180, 83, 9, 0.2);
   }
 </style>
 </head>
 <body>
 
   <!-- BACKGROUND MUSIC (Auto-ducked) -->
-  <audio id="bgm" src="ref_audio.mp3" data-volume="0.12" data-fade-in="1" data-fade-out="2" data-duck="0.25" loop></audio>
+  <audio id="bgm" src="../../assets/audio/bgm/ref_audio.mp3" data-volume="0.12" data-fade-in="1" data-fade-out="2" data-duck="0.25" loop></audio>
 
   <!-- TOP PROGRESS BAR (30 Seconds) -->
   <div class="progress-bar-container">
@@ -562,7 +539,7 @@
   <!-- FIXED TOP HEADER: KISAN BADLEGA (With user uploaded logo) -->
   <div class="top-header" data-check="carry-ok">
     <div class="header-brand-row">
-      <img src="kisan_logo.png" alt="Kisan Badlega" class="brand-logo-img">
+      <img src="images/kisan_logo.png" alt="Kisan Badlega" class="brand-logo-img">
       <div class="header-divider"></div>
       <div class="header-titles">
         <span class="brand-title">किसान बदलेगा</span>
@@ -581,8 +558,8 @@
 
     <!-- SCENE 1: HOOK (6.6s) -->
     <section class="scene" data-duration="6.6" data-camera="push 1.04">
-      <audio src="kb_voice_1.mp3" data-start="0.1" data-volume="1.0"></audio>
-      <audio src="sfx_slam.mp3" data-start="0.3" data-volume="0.7"></audio>
+      <audio src="audio/kb_voice_1.mp3" data-start="0.1" data-volume="1.0"></audio>
+      <audio src="../../assets/audio/sfx/sfx_slam.mp3" data-start="0.3" data-volume="0.7"></audio>
 
       <div class="carousel-stage">
         <div class="carousel-deck-wrapper">
@@ -664,9 +641,9 @@
 
     <!-- SCENE 2: SEED PREPARATION (6.0s) -->
     <section class="scene" data-duration="6.0" data-camera="pull 1.03">
-      <audio src="kb_voice_2.mp3" data-start="0.1" data-volume="1.0"></audio>
-      <audio src="sfx_whoosh.mp3" data-start="0.0" data-volume="0.4"></audio>
-      <audio src="sfx_pop.mp3" data-start="0.4" data-volume="0.6"></audio>
+      <audio src="audio/kb_voice_2.mp3" data-start="0.1" data-volume="1.0"></audio>
+      <audio src="../../assets/audio/sfx/sfx_whoosh.mp3" data-start="0.0" data-volume="0.4"></audio>
+      <audio src="../../assets/audio/sfx/sfx_pop.mp3" data-start="0.4" data-volume="0.6"></audio>
 
       <div class="carousel-stage">
         <div class="carousel-deck-wrapper">
@@ -760,9 +737,9 @@
 
     <!-- SCENE 3: SHADE NET & BED (5.7s) -->
     <section class="scene" data-duration="5.7" data-camera="push 1.03">
-      <audio src="kb_voice_3.mp3" data-start="0.1" data-volume="1.0"></audio>
-      <audio src="sfx_whoosh.mp3" data-start="0.0" data-volume="0.4"></audio>
-      <audio src="sfx_pop.mp3" data-start="0.4" data-volume="0.6"></audio>
+      <audio src="audio/kb_voice_3.mp3" data-start="0.1" data-volume="1.0"></audio>
+      <audio src="../../assets/audio/sfx/sfx_whoosh.mp3" data-start="0.0" data-volume="0.4"></audio>
+      <audio src="../../assets/audio/sfx/sfx_pop.mp3" data-start="0.4" data-volume="0.6"></audio>
 
       <div class="carousel-stage">
         <div class="carousel-deck-wrapper">
@@ -856,9 +833,9 @@
 
     <!-- SCENE 4: PROFIT CALCULATION (7.7s) -->
     <section class="scene" data-duration="7.7" data-camera="pull 1.03">
-      <audio src="kb_voice_4.mp3" data-start="0.1" data-volume="1.0"></audio>
-      <audio src="sfx_whoosh.mp3" data-start="0.0" data-volume="0.4"></audio>
-      <audio src="sfx_pop.mp3" data-start="0.4" data-volume="0.6"></audio>
+      <audio src="audio/kb_voice_4.mp3" data-start="0.1" data-volume="1.0"></audio>
+      <audio src="../../assets/audio/sfx/sfx_whoosh.mp3" data-start="0.0" data-volume="0.4"></audio>
+      <audio src="../../assets/audio/sfx/sfx_pop.mp3" data-start="0.4" data-volume="0.6"></audio>
 
       <div class="carousel-stage">
         <div class="carousel-deck-wrapper">
@@ -951,9 +928,9 @@
 
     <!-- SCENE 5: OUTRO (5.6s) -->
     <section class="scene" data-duration="5.6" data-camera="push 1.04">
-      <audio src="kb_voice_5.mp3" data-start="0.1" data-volume="1.0"></audio>
-      <audio src="sfx_pop.mp3" data-start="0.2" data-volume="0.6"></audio>
-      <audio src="sfx_click.mp3" data-start="1.5" data-volume="0.8"></audio>
+      <audio src="audio/kb_voice_5.mp3" data-start="0.1" data-volume="1.0"></audio>
+      <audio src="../../assets/audio/sfx/sfx_pop.mp3" data-start="0.2" data-volume="0.6"></audio>
+      <audio src="../../assets/audio/sfx/sfx_click.mp3" data-start="1.5" data-volume="0.8"></audio>
 
       <div class="carousel-stage">
         <div class="carousel-deck-wrapper">
