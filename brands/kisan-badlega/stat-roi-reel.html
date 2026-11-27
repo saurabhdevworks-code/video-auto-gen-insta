@@ -1,0 +1,136 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="18">
+<head>
+<meta charset="utf-8">
+<title>{{data.title|Kisan Badlega — Big Stat ROI Reel}}</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  body {
+    --duration: 18s;
+    background-color: #0e2010;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.10) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(255,255,255,0.10) 1.5px, transparent 1.5px),
+      url('assets/kisan_bg.jpg');
+    background-size: 36px 36px, 36px 36px, cover;
+    color: #fff;
+  }
+  .brand-title { color: #ffffff; text-shadow: 0 3px 10px rgba(0,0,0,.65); }
+  .brand-handle { color: #d9f99d; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+
+  .stage {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 230px 65px 150px;
+  }
+  .hero-num-card {
+    width: 100%;
+    background: linear-gradient(145deg, #14381b, #0f2915);
+    border: 3px solid rgba(131,165,109,0.45);
+    border-radius: 38px;
+    padding: 64px 46px;
+    text-align: center;
+    box-shadow: 0 36px 80px rgba(0,0,0,.5);
+    position: relative; overflow: hidden;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(245,158,11,0.18);
+    border: 2px solid #f59e0b;
+    color: #fde68a;
+    padding: 10px 28px; border-radius: 999px;
+    font-size: 26px; font-weight: 800; margin-bottom: 28px;
+  }
+  .big-stat {
+    font-size: 112px; font-weight: 900; line-height: 1;
+    color: #fef08a; font-variant-numeric: tabular-nums;
+    margin-bottom: 18px;
+  }
+  .stat-title { font-size: 48px; font-weight: 900; line-height: 1.2; color: #ffffff; text-wrap: balance; }
+  .stat-sub { font-size: 28px; font-weight: 600; color: #d9f99d; margin-top: 14px; }
+
+  .milestones { width: 100%; display: flex; flex-direction: column; gap: 18px; }
+  .m-row {
+    background: #ffffff; color: #0f1c12;
+    border-radius: 26px; padding: 26px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 18px 40px rgba(0,0,0,.28);
+    border-left: 10px solid #16a34a;
+  }
+  .m-left { display: flex; flex-direction: column; gap: 4px; }
+  .m-day { font-size: 24px; font-weight: 800; color: #15803d; }
+  .m-txt { font-size: 32px; font-weight: 900; color: #0f1c12; }
+  .m-val { font-size: 40px; font-weight: 900; color: #b45309; }
+</style>
+<script type="application/json" id="gm-data">
+{
+  "title": "Kisan Badlega — Big Stat ROI Reel",
+  "tag": "कमाई का गणित",
+  "kicker": "1 एकड़ • 1 सीज़न",
+  "bigStat": "₹12,00,000",
+  "statTitle": "सिर्फ़ 90 दिन में रिकॉर्ड कमाई!",
+  "statSub": "सही फसल + सही समय = बंपर मुनाफ़ा",
+  "m1Day": "दिन 01–15", "m1Txt": "बेड तैयारी और रोपाई", "m1Val": "₹25K लागत",
+  "m2Day": "दिन 45–60", "m2Txt": "पहली तुड़ाई शुरू", "m2Val": "₹3.5L+",
+  "m3Day": "दिन 90", "m3Txt": "कुल शुद्ध मुनाफ़ा", "m3Val": "₹12L+"
+}
+</script>
+</head>
+<body>
+  <div class="progress-bar-container"><div class="progress-bar"></div></div>
+  <gm-include src="parts/header.html" tag="{{data.tag|कमाई का गणित}}"></gm-include>
+
+  <main>
+    <section class="scene" id="s1" data-start="0" data-duration="8.5">
+      <div class="stage">
+        <div class="hero-num-card" id="numCard">
+          <div class="kicker" id="kicker">{{data.kicker|1 एकड़ • 1 सीज़न}}</div>
+          <div class="big-stat" id="bigStat">₹0</div>
+          <div class="stat-title" id="statTitle">{{data.statTitle|सिर्फ़ 90 दिन में रिकॉर्ड कमाई!}}</div>
+          <div class="stat-sub" id="statSub">{{data.statSub|सही फसल + सही समय = बंपर मुनाफ़ा}}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="s2" data-start="8.5" data-duration="9.5">
+      <div class="stage">
+        <div class="milestones">
+          <div class="m-row" id="m1">
+            <div class="m-left"><span class="m-day">{{data.m1Day|दिन 01–15}}</span><span class="m-txt">{{data.m1Txt|बेड तैयारी और रोपाई}}</span></div>
+            <div class="m-val">{{data.m1Val|₹25K लागत}}</div>
+          </div>
+          <div class="m-row" id="m2">
+            <div class="m-left"><span class="m-day">{{data.m2Day|दिन 45–60}}</span><span class="m-txt">{{data.m2Txt|पहली तुड़ाई शुरू}}</span></div>
+            <div class="m-val">{{data.m2Val|₹3.5L+}}</div>
+          </div>
+          <div class="m-row" id="m3" style="border-left-color:#f59e0b; background:#fffbeb;">
+            <div class="m-left"><span class="m-day" style="color:#b45309;">{{data.m3Day|दिन 90}}</span><span class="m-txt">{{data.m3Txt|कुल शुद्ध मुनाफ़ा}}</span></div>
+            <div class="m-val">{{data.m3Val|₹12L+}}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+gm.timeline('#s1')
+  .from('#numCard', { scale: 0.8, opacity: 0, y: 80, ease: 'expo.out', duration: 0.8 }, 0.1)
+  .from('#kicker', { y: -24, opacity: 0, ease: 'back.out(1.7)', duration: 0.5 }, 0.3)
+  .to('#bigStat', { textContent: '{{data.bigStat|₹12,00,000}}', duration: 1.6, ease: 'expo.out' }, 0.6)
+  .from('#statTitle', { y: 30, opacity: 0, duration: 0.55 }, 1.2)
+  .from('#statSub', { y: 20, opacity: 0, duration: 0.45 }, 1.6)
+  .to('#numCard', { scale: 1.03, duration: 4.5, ease: 'sine.inOut' }, 2.2)
+  .to('#s1', { x: -1100, opacity: 0, ease: 'power3.in', duration: 0.45 }, 8.0);
+
+gm.camera('#s1').shake(2.2, { amount: 12, duration: 0.35 });
+gm.burst('#s1', { at: 2.2, kind: 'sparks', x: 540, y: 860, count: 50, speed: 1500, spread: 160, angle: -90, colors: ['#f59e0b','#22c55e','#ffffff'] });
+
+gm.timeline('#s2')
+  .from('#m1', { x: -120, opacity: 0, ease: 'back.out(1.5)', duration: 0.6 }, 0.2)
+  .from('#m2', { x: 120, opacity: 0, ease: 'back.out(1.5)', duration: 0.6 }, 1.2)
+  .from('#m3', { scale: 0.78, opacity: 0, ease: 'back.out(2.0)', duration: 0.75 }, 2.3)
+  .to('#m3', { scale: 1.03, duration: 2.0, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 4.0);
+</script>
+</body>
+</html>
