@@ -1,3 +1,4 @@
+from __future__ import annotations
 """
 100% Cloud Daily Reel Generator for Kisan Badlega (Editorial Split Reel Theme).
 Two-way topic picker:
