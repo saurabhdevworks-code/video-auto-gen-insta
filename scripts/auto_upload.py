@@ -55,7 +55,7 @@ def upload_youtube(mp4_path: str, meta: dict) -> str:
         print("SKIP YouTube: credentials not set.")
         return ""
 
-    privacy = os.environ.get("YT_PRIVACY", "public").strip() or "public"
+    privacy = os.environ.get("YT_PRIVACY", "private").strip() or "private"
     snippet = {
         "snippet": {
             "title": meta["title"][:95],
