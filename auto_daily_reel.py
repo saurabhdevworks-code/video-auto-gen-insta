@@ -1,9 +1,10 @@
 """
-100% Cloud Daily Reel Generator for Kisan Badlega.
+100% Cloud Daily Reel Generator for Kisan Badlega (Editorial Split Reel Theme).
 Two-way topic picker:
   Way 1: Picks next PENDING rows from topics.csv
-  Way 2: If PENDING rows are exhausted and GEMINI_API_KEY is set, auto-generates new topics via Gemini Flash and appends to topics.csv.
-Maintains status, rendered_at (IST), and video_file inside topics.csv.
+  Way 2: If PENDING rows are exhausted and GEMINI_API_KEY is set, auto-generates new topics via Gemini Flash.
+Downloads 3 topic-matched photos (with local fallback), builds 18s HTML from
+brands/kisan-badlega/editorial-split-reel.html, generates 3 Hindi voiceovers, and renders .mp4.
 """
 import argparse
 import asyncio
@@ -14,6 +15,7 @@ import os
 import subprocess
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import edge_tts
 
@@ -21,8 +23,15 @@ from generate_gemini_voices import synthesize as gemini_tts, fit_tempo
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CSV_PATH = "topics.csv"
+TEMPLATE_PATH = os.path.join("brands", "kisan-badlega", "editorial-split-reel.html")
 OUT_DIR = os.path.join("output", "kisan-badlega", "daily")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+
+FALLBACK_PHOTOS = [
+    "projects/kisan-badlega-capsicum/assets/topics/capsicum_hero.jpg",
+    "projects/kisan-badlega-capsicum/assets/topics/capsicum_harvest.jpg",
+    "projects/kisan-badlega-capsicum/assets/topics/polyhouse_inside.jpg",
+]
 
 def now_ist() -> str:
     return datetime.datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S IST")
@@ -38,12 +47,53 @@ def save_csv(path: str, fieldnames: list[str], rows: list[dict]):
         writer.writeheader()
         writer.writerows(rows)
 
+def ensure_sfx():
+    """Generate clean SFX files in assets/audio/sfx/ if missing."""
+    sfx_dir = os.path.join("assets", "audio", "sfx")
+    os.makedirs(sfx_dir, exist_ok=True)
+    specs = {
+        "sfx_slam.mp3": ["-f", "lavfi", "-i", "sine=frequency=90:duration=0.35", "-af", "afade=t=out:st=0.05:d=0.30,volume=0.8"],
+        "sfx_whoosh.mp3": ["-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.30", "-af", "bandpass=f=900:width_type=h:w=800,afade=t=in:st=0:d=0.08,afade=t=out:st=0.12:d=0.18,volume=0.5"],
+        "sfx_pop.mp3": ["-f", "lavfi", "-i", "sine=frequency=520:duration=0.12", "-af", "afade=t=out:st=0.02:d=0.10,volume=0.6"],
+    }
+    for name, args in specs.items():
+        out = os.path.join(sfx_dir, name)
+        if not os.path.exists(out):
+            subprocess.run(["ffmpeg", "-y", *args, "-ar", "44100", "-b:a", "128k", out], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def fetch_topic_photos(row: dict, slug: str) -> list[str]:
+    """Fetch 3 photorealistic topic photos via Pollinations AI, with local fallback."""
+    topic_en = row.get("topic_name") or row.get("slug", "indian farming")
+    prompts = [
+        f"photorealistic commercial Indian farm photograph of {topic_en}, lush sunlit field, rich natural colors, no text",
+        f"photorealistic close-up harvest photograph of {topic_en} in a clean farm basket, bright daylight, no text",
+        f"photorealistic wide-angle Indian modern agriculture farm with drip irrigation for {topic_en}, golden hour, no text",
+    ]
+    photos = []
+    for i, p in enumerate(prompts, start=1):
+        out_img = f"_daily_{slug}_p{i}.jpg"
+        url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(p)}?width=1080&height=1350&nologo=true&seed={row.get('id','1')}{i}"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "KisanBadlegaBot/1.0"})
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                data = resp.read()
+            if len(data) > 15000:
+                with open(out_img, "wb") as f:
+                    f.write(data)
+                photos.append(out_img)
+                print(f"Downloaded photo {i}: {out_img}")
+                continue
+        except Exception as e:
+            print(f"Photo {i} fallback ({e})")
+        photos.append(FALLBACK_PHOTOS[i - 1])
+    return photos
+
 def generate_topic_via_gemini(existing_topics: list[str], next_id: int) -> dict | None:
     if not API_KEY:
         return None
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={API_KEY}"
     prompt = (
-        "Generate 1 unique, high-profit Indian agriculture/farming topic for a 30-second Hindi Reel "
+        "Generate 1 unique, high-profit Indian agriculture/farming topic for an 18-second Hindi Reel "
         f"(DO NOT repeat any of: {', '.join(existing_topics[-15:])}). "
         "Return ONLY valid JSON with exact keys: "
         "slug, topic_name, badge, hook_title, sub_title, base_label, base_num, base_foot, "
@@ -81,82 +131,64 @@ async def edge_fallback(txt: str, fn: str, max_sec: float):
 
 def build_voices_script(row: dict) -> list[tuple[str, float]]:
     return [
-        (f"राम-राम किसान भाइयों! {row['hook_title']}! {row['sub_title']}", 6.2),
-        (f"देखो भाई, {row['step1_t']}, {row['step1_d']}।", 5.2),
-        (f"{row['step2_t']}, {row['step2_d']}। और {row['step3_t']}, {row['step3_d']}।", 5.6),
-        (f"इससे {row['profit_tag']} {row['profit_digits']} तक हो जाता है।", 5.6),
-        ("ऐसी ही स्मार्ट खेती की जानकारी के लिए किसान बदलेगा को अभी फ़ॉलो कर लो!", 4.2),
+        (f"राम-राम किसान भाइयों! {row['hook_title']}! {row['sub_title']}", 5.3),
+        (f"जहाँ {row['base_label']} {row['base_num']} मिलता है, वहीं {row['hi_label']} {row['hi_num']} तक बिकता है!", 5.3),
+        (f"{row['step1_t']} और {row['step2_t']} अपनाकर, आज ही शुरुआत करें और किसान बदलेगा को फ़ॉलो करें!", 5.3),
     ]
 
-def build_html(row: dict, voice_files: list[str], out_html: str):
-    with open("brands/kisan-badlega/pro-master-template.html", "r", encoding="utf-8") as f:
+def build_html(row: dict, photos: list[str], voice_files: list[str], out_html: str):
+    with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
         html = f.read()
 
-    replacements = {
-        "bgm_2_mandi_profit.mp3": row["bgm"] or "bgm_2_mandi_profit.mp3",
-        "kb_topic_1.mp3": voice_files[0],
-        "kb_topic_2.mp3": voice_files[1],
-        "kb_topic_3.mp3": voice_files[2],
-        "kb_topic_4.mp3": voice_files[3],
-        "kb_topic_5.mp3": voice_files[4],
-        "टॉपिक टैग": row["badge"],
-        "#01 Hook • मुख्य लाभ": f"#01 Hook • {row['badge']}",
-        "मुख्य शीर्षक यहाँ लिखें": row["hook_title"],
-        "एक लाइन का आकर्षक सब-टाइटल यहाँ लिखें।": row["sub_title"],
-        "सामान्य तरीका": row["base_label"],
-        "₹20": row["base_num"],
-        "कम मुनाफ़ा": row["base_foot"],
-        "स्मार्ट तरीका": row["hi_label"],
-        "4X बंपर कमाई": row["hi_foot"],
-        "textContent: '₹150'": f"textContent: '{row['hi_num']}'",
-        "#02 Step • पहला कदम": "#02 Setup • शुरुआत",
-        "तैयारी और तरीका": "कैसे शुरू करें",
-        "सही शुरुआत कैसे करें:": "मुख्य स्टेप्स:",
-        "पहला मुख्य पॉइंट": row["step1_t"],
-        "दूसरा मुख्य पॉइंट": row["step2_t"],
-        "#03 Tech • मुख्य तकनीक": "#03 Tech • मुख्य नियम",
-        "ज़रूरी तकनीक और देखभाल": "बंपर उपज के 3 नियम",
-        "बेहतर उत्पादन के 3 नियम:": "इन बातों का ध्यान रखें:",
-        "नियम नंबर 1": row["step1_t"],
-        "नियम नंबर 2": row["step2_t"],
-        "नियम नंबर 3": row["step3_t"],
-        "#04 Profit • कमाई का हिसाब": "#04 Profit • कमाई का हिसाब",
-        "कटाई और बंपर कमाई": "पैदावार और शुद्ध मुनाफ़ा",
-        "अनुमानित मुनाफ़े का पूरा हिसाब:": "कम खर्च में शानदार रिटर्न:",
-        "1 एकड़ में अनुमानित शुद्ध मुनाफा": row["profit_tag"],
-        "₹1,50,000 - ₹2,00,000": row["profit_digits"],
-        "✓ मुख्य फ़ायदा 1": f"✓ {row['hi_label']}: {row['hi_num']} ({row['hi_foot']})",
-        "✓ मुख्य फ़ायदा 2": f"✓ {row['profit_tag']}: {row['profit_digits']}",
-        "सीन 1 का <span class=\"hl-gold\">कैप्शन</span> यहाँ लिखें!": f"<span class='hl-gold'>{row['hook_title']}!</span>",
-        "सीन 2 का <span class=\"hl-green\">कैप्शन</span> यहाँ लिखें!": f"<span class='hl-green'>{row['step1_t']}</span> — {row['step1_d']}",
-        "सीन 3 का <span class=\"hl-gold\">कैप्शन</span> यहाँ लिखें!": f"<span class='hl-gold'>{row['step2_t']}</span> और {row['step3_t']}!",
-        "सीन 4 का <span class=\"hl-gold\">कैप्शन</span> यहाँ लिखें!": f"{row['profit_tag']}: <span class='hl-gold'>{row['profit_digits']}!</span>",
-    }
-    for k, v in replacements.items():
-        html = html.replace(k, v)
+    # Point relative brand paths cleanly from repo root
+    html = html.replace('href="kit.css"', 'href="brands/kisan-badlega/kit.css"')
+    html = html.replace(
+        'src="parts/header.html"',
+        'src="brands/kisan-badlega/parts/header.html" logo="brands/kisan-badlega/assets/kisan_logo.png"',
+    )
 
-    html = html.replace("छोटा और स्पष्ट विवरण यहाँ लिखें", row["step1_d"], 1)
-    html = html.replace("छोटा और स्पष्ट विवरण यहाँ लिखें", row["step2_d"], 1)
-    html = html.replace("विवरण यहाँ लिखें", row["step1_d"], 1)
-    html = html.replace("विवरण यहाँ लिखें", row["step2_d"], 1)
-    html = html.replace("विवरण यहाँ लिखें", row["step3_d"], 1)
+    # Inject audio tracks (BGM + 3 scene voiceovers + whoosh SFX) right after <body>
+    bgm = row.get("bgm") or "bgm_1_desi_morning.mp3"
+    audio_block = (
+        f'\n  <audio id="bgm" src="{bgm}" data-volume="0.18" data-fade-in="0.8" data-fade-out="1.5" data-duck="0.35" loop></audio>'
+        f'\n  <audio id="v1" src="{voice_files[0]}" data-start="0.2" data-volume="1.0"></audio>'
+        f'\n  <audio id="v2" src="{voice_files[1]}" data-start="6.1" data-volume="1.0"></audio>'
+        f'\n  <audio id="v3" src="{voice_files[2]}" data-start="12.1" data-volume="1.0"></audio>'
+        f'\n  <audio id="sfxWh1" src="assets/audio/sfx/sfx_whoosh.mp3" data-start="5.85" data-volume="0.55"></audio>'
+        f'\n  <audio id="sfxWh2" src="assets/audio/sfx/sfx_whoosh.mp3" data-start="11.85" data-volume="0.55"></audio>'
+    )
+    html = html.replace("<body>", "<body>" + audio_block, 1)
+
+    # Update #gm-data JSON directly so {{data.*}} resolves cleanly
+    gm_data = {
+        "title": f"Kisan Badlega — {row['topic_name']}",
+        "tag": "ग्राउंड रिपोर्ट",
+        "photo1": photos[0],
+        "photo2": photos[1],
+        "photo3": photos[2],
+        "kicker1": row["badge"],
+        "title1": row["hook_title"],
+        "sub1": row["sub_title"],
+        "title2": f"{row['hi_label']} — {row['hi_foot']}",
+        "m1Lbl": row["base_label"],
+        "m1Num": row["base_num"],
+        "m2Lbl": row["hi_label"],
+        "m2Num": row["hi_num"],
+        "step1T": f"1. {row['step1_t']}",
+        "step1D": row["step1_d"],
+        "step2T": f"2. {row['step2_t']}",
+        "step2D": f"{row['profit_tag']}: {row['profit_digits']}",
+        "cta": "फॉलो करें • @kisanbadlega",
+    }
+    start_marker = '<script type="application/json" id="gm-data">'
+    end_marker = "</script>"
+    s_idx = html.find(start_marker)
+    e_idx = html.find(end_marker, s_idx)
+    if s_idx != -1 and e_idx != -1:
+        html = html[: s_idx + len(start_marker)] + "\n" + json.dumps(gm_data, ensure_ascii=False, indent=2) + "\n" + html[e_idx:]
 
     with open(out_html, "w", encoding="utf-8") as f:
         f.write(html)
-
-def ensure_sfx():
-    """Generate clean SFX files in assets/audio/sfx/ if missing (since *.mp3 is gitignored)."""
-    sfx_dir = os.path.join("assets", "audio", "sfx")
-    os.makedirs(sfx_dir, exist_ok=True)
-    specs = {
-        "sfx_slam.mp3": ["-f", "lavfi", "-i", "sine=frequency=90:duration=0.35", "-af", "afade=t=out:st=0.05:d=0.30,volume=0.8"],
-        "sfx_whoosh.mp3": ["-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.30", "-af", "bandpass=f=900:width_type=h:w=800,afade=t=in:st=0:d=0.08,afade=t=out:st=0.12:d=0.18,volume=0.5"],
-        "sfx_pop.mp3": ["-f", "lavfi", "-i", "sine=frequency=520:duration=0.12", "-af", "afade=t=out:st=0.02:d=0.10,volume=0.6"],
-    }
-    for name, args in specs.items():
-        out = os.path.join(sfx_dir, name)
-        if not os.path.exists(out):
-            subprocess.run(["ffmpeg", "-y", *args, "-ar", "44100", "-b:a", "128k", out], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def main():
     parser = argparse.ArgumentParser()
@@ -168,7 +200,6 @@ def main():
     fieldnames, rows = load_csv(CSV_PATH)
     pending = [r for r in rows if r.get("status", "").strip().upper() == "PENDING"]
 
-    # Way 2: Auto-generate extra topics via Gemini if PENDING rows < count
     while len(pending) < args.count:
         next_id = max([int(r["id"]) for r in rows if r.get("id", "").isdigit()] + [0]) + 1
         new_row = generate_topic_via_gemini([r["topic_name"] for r in rows], next_id)
@@ -184,8 +215,10 @@ def main():
         return
 
     today = datetime.datetime.now(IST).strftime("%Y%m%d")
-    for idx, row in enumerate(selected, start=1):
+    for row in selected:
         slug = f"{today}_{row['id']}_{row['slug']}"
+        photos = fetch_topic_photos(row, slug)
+
         voice_files = []
         for vi, (txt, max_sec) in enumerate(build_voices_script(row), start=1):
             vfile = f"_daily_{slug}_v{vi}.mp3"
@@ -204,7 +237,7 @@ def main():
 
         html_path = f"_daily_{slug}.html"
         mp4_path = os.path.join(OUT_DIR, f"kisan_{slug}.mp4")
-        build_html(row, voice_files, html_path)
+        build_html(row, photos, voice_files, html_path)
 
         print(f"Rendering {mp4_path}...")
         subprocess.run(["node", "src/cli.js", "render", html_path, "-o", mp4_path], check=True)
