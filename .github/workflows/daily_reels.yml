@@ -75,3 +75,10 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
         run: python scripts/auto_upload.py
+
+      - name: Commit & push updated topics.csv (status, date/time, platforms)
+        run: |
+          git config user.name "Kisan Badlega Bot"
+          git config user.email "bot@kisanbadlega.local"
+          git add topics.csv
+          git diff --cached --quiet || (git commit -m "Update topics.csv after daily run #${{ github.run_number }}" && git push)
