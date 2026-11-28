@@ -144,11 +144,26 @@ def build_html(row: dict, voice_files: list[str], out_html: str):
     with open(out_html, "w", encoding="utf-8") as f:
         f.write(html)
 
+def ensure_sfx():
+    """Generate clean SFX files in assets/audio/sfx/ if missing (since *.mp3 is gitignored)."""
+    sfx_dir = os.path.join("assets", "audio", "sfx")
+    os.makedirs(sfx_dir, exist_ok=True)
+    specs = {
+        "sfx_slam.mp3": ["-f", "lavfi", "-i", "sine=frequency=90:duration=0.35", "-af", "afade=t=out:st=0.05:d=0.30,volume=0.8"],
+        "sfx_whoosh.mp3": ["-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.30", "-af", "bandpass=f=900:width_type=h:w=800,afade=t=in:st=0:d=0.08,afade=t=out:st=0.12:d=0.18,volume=0.5"],
+        "sfx_pop.mp3": ["-f", "lavfi", "-i", "sine=frequency=520:duration=0.12", "-af", "afade=t=out:st=0.02:d=0.10,volume=0.6"],
+    }
+    for name, args in specs.items():
+        out = os.path.join(sfx_dir, name)
+        if not os.path.exists(out):
+            subprocess.run(["ffmpeg", "-y", *args, "-ar", "44100", "-b:a", "128k", out], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--count", type=int, default=2)
     args = parser.parse_args()
 
+    ensure_sfx()
     os.makedirs(OUT_DIR, exist_ok=True)
     fieldnames, rows = load_csv(CSV_PATH)
     pending = [r for r in rows if r.get("status", "").strip().upper() == "PENDING"]
