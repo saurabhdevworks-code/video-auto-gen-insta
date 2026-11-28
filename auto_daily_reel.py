@@ -181,14 +181,50 @@ def generate_topic_via_gemini(existing_topics: list[str], next_id: int) -> dict 
         print(f"Gemini topic gen skipped: {e}")
         return None
 
+def strict_fit_voice(path: str, max_sec: float = 5.5) -> float:
+    """Guarantee voice file duration is <= max_sec so consecutive scene voices never overlap."""
+    dur = float(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", path]
+    ).decode().strip())
+    if dur <= max_sec:
+        return dur
+    tempo = min(1.65, round(dur / max_sec + 0.03, 2))
+    tmp = f"_strict_{os.path.basename(path)}"
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", path, "-af", f"atempo={tempo}", "-ar", "44100", "-b:a", "192k", tmp],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    os.replace(tmp, path)
+    dur2 = float(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", path]
+    ).decode().strip())
+    if dur2 > max_sec:
+        fade_st = max(0.1, round(max_sec - 0.15, 2))
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", path, "-t", str(max_sec), "-af", f"afade=t=out:st={fade_st}:d=0.15", "-ar", "44100", "-b:a", "192k", tmp],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        os.replace(tmp, path)
+    return max_sec
+
 async def edge_fallback(txt: str, fn: str, max_sec: float):
     raw = f"_raw_{os.path.basename(fn)}"
-    await edge_tts.Communicate(txt, "hi-IN-MadhurNeural", rate="+6%", pitch="-4Hz").save(raw)
+    last_err = None
+    for kw in ({"rate": "+6%", "pitch": "-4Hz"}, {"rate": "+6%"}, {}):
+        try:
+            await edge_tts.Communicate(txt, "hi-IN-MadhurNeural", **kw).save(raw)
+            last_err = None
+            break
+        except Exception as e:
+            last_err = e
+            await asyncio.sleep(1)
+    if last_err is not None:
+        raise last_err
     af = "highpass=f=90,lowpass=f=7500,equalizer=f=150:width_type=o:width=1.3:g=3.0,acompressor=threshold=-18dB:ratio=3:attack=15:release=120,loudnorm=I=-16:TP=-1.5:LRA=11"
     subprocess.run(["ffmpeg", "-y", "-i", raw, "-af", af, "-ar", "44100", "-b:a", "192k", fn], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if os.path.exists(raw):
         os.remove(raw)
-    fit_tempo(fn, max_sec)
+    strict_fit_voice(fn, max_sec)
 
 def build_voices_script(row: dict) -> list[tuple[str, float]]:
     return [
@@ -286,6 +322,7 @@ def main():
             if API_KEY:
                 try:
                     gemini_tts(txt, vfile, max_sec)
+                    strict_fit_voice(vfile, max_sec)
                     time.sleep(16)
                 except urllib.error.HTTPError as e:
                     if e.code == 429:
