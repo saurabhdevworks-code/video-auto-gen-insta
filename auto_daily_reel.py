@@ -62,31 +62,91 @@ def ensure_sfx():
         if not os.path.exists(out):
             subprocess.run(["ffmpeg", "-y", *args, "-ar", "44100", "-b:a", "128k", out], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+def _wikimedia_search(query: str, limit: int = 12) -> list[str]:
+    """Return candidate JPEG/PNG photo URLs from Wikimedia Commons for a query."""
+    params = urllib.parse.urlencode({
+        "action": "query",
+        "generator": "search",
+        "gsrnamespace": 6,
+        "gsrsearch": f"{query} filetype:bitmap",
+        "gsrlimit": limit,
+        "prop": "imageinfo",
+        "iiprop": "url|mime|size",
+        "iiurlwidth": 1200,
+        "format": "json",
+    })
+    url = f"https://commons.wikimedia.org/w/api.php?{params}"
+    headers = {"User-Agent": "KisanBadlegaBot/1.0 (https://github.com/saurabhdevworks-code/videoMaker)"}
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as e:
+        print(f"Wikimedia search failed for '{query}' ({e})")
+        return []
+
+    pages = (data.get("query") or {}).get("pages") or {}
+    skip_words = ("logo", "icon", "map", "diagram", "chart", "flag", "stamp", "coat_of_arms")
+    urls = []
+    for page in sorted(pages.values(), key=lambda p: p.get("index", 999)):
+        title = (page.get("title") or "").lower()
+        if any(w in title for w in skip_words):
+            continue
+        info_list = page.get("imageinfo") or []
+        if not info_list:
+            continue
+        ii = info_list[0]
+        if ii.get("mime") not in ("image/jpeg", "image/png"):
+            continue
+        if ii.get("width", 0) < 600:
+            continue
+        img_url = ii.get("thumburl") or ii.get("url")
+        if img_url and img_url not in urls:
+            urls.append(img_url)
+    return urls
+
+
 def fetch_topic_photos(row: dict, slug: str) -> list[str]:
-    """Fetch 3 photorealistic topic photos via Pollinations AI, with local fallback."""
-    topic_en = row.get("topic_name") or row.get("slug", "indian farming")
-    prompts = [
-        f"photorealistic commercial Indian farm photograph of {topic_en}, lush sunlit field, rich natural colors, no text",
-        f"photorealistic close-up harvest photograph of {topic_en} in a clean farm basket, bright daylight, no text",
-        f"photorealistic wide-angle Indian modern agriculture farm with drip irrigation for {topic_en}, golden hour, no text",
-    ]
-    photos = []
-    for i, p in enumerate(prompts, start=1):
-        out_img = f"_daily_{slug}_p{i}.jpg"
-        url = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(p)}?width=1080&height=1350&nologo=true&seed={row.get('id','1')}{i}"
+    """Fetch 3 real topic-matched photos via Wikimedia Commons, reusing same-topic photos before local fallback."""
+    topic_en = (row.get("topic_name") or row.get("slug") or "indian farming").replace("_", " ").strip()
+    stop = {"business", "farming", "cultivation", "model", "profit", "india", "in", "crop", "and", "of"}
+    core_words = [w for w in topic_en.split() if w.lower() not in stop]
+    core = " ".join(core_words) if core_words else topic_en
+
+    candidate_urls: list[str] = []
+    for q in dict.fromkeys([core, f"{core} agriculture", topic_en]):
+        for u in _wikimedia_search(q):
+            if u not in candidate_urls:
+                candidate_urls.append(u)
+        if len(candidate_urls) >= 6:
+            break
+
+    headers = {"User-Agent": "KisanBadlegaBot/1.0 (https://github.com/saurabhdevworks-code/videoMaker)"}
+    photos: list[str] = []
+    for url in candidate_urls:
+        if len(photos) >= 3:
+            break
+        idx = len(photos) + 1
+        out_img = f"_daily_{slug}_p{idx}.jpg"
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "KisanBadlegaBot/1.0"})
-            with urllib.request.urlopen(req, timeout=35) as resp:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=25) as resp:
                 data = resp.read()
             if len(data) > 15000:
                 with open(out_img, "wb") as f:
                     f.write(data)
                 photos.append(out_img)
-                print(f"Downloaded photo {i}: {out_img}")
-                continue
+                print(f"Downloaded Wikimedia photo {idx}: {out_img}")
+                time.sleep(0.5)
         except Exception as e:
-            print(f"Photo {i} fallback ({e})")
-        photos.append(FALLBACK_PHOTOS[i - 1])
+            print(f"Wikimedia download skipped ({e})")
+
+    # Pad missing slots with same-topic photo first so we never mix mismatched fallback crops
+    if photos:
+        while len(photos) < 3:
+            photos.append(photos[len(photos) % len(photos)])
+    else:
+        photos = list(FALLBACK_PHOTOS)
     return photos
 
 def generate_topic_via_gemini(existing_topics: list[str], next_id: int) -> dict | None:
