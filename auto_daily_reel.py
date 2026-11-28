@@ -192,9 +192,9 @@ async def edge_fallback(txt: str, fn: str, max_sec: float):
 
 def build_voices_script(row: dict) -> list[tuple[str, float]]:
     return [
-        (f"राम-राम किसान भाइयों! {row['hook_title']}! {row['sub_title']}", 5.3),
-        (f"जहाँ {row['base_label']} {row['base_num']} मिलता है, वहीं {row['hi_label']} {row['hi_num']} तक बिकता है!", 5.3),
-        (f"{row['step1_t']} और {row['step2_t']} अपनाकर, आज ही शुरुआत करें और किसान बदलेगा को फ़ॉलो करें!", 5.3),
+        (f"किसान भाइयों! {row['hook_title']}!", 5.4),
+        (f"{row['base_label']} {row['base_num']}, पर {row['hi_label']} {row['hi_num']} तक बिकता है!", 5.4),
+        (f"{row['step1_t']} और {row['step2_t']} अपनाएं! किसान बदलेगा को फ़ॉलो करें!", 5.4),
     ]
 
 def build_html(row: dict, photos: list[str], voice_files: list[str], out_html: str):
