@@ -77,31 +77,36 @@
   .split-heading { font-size: 62px; font-weight: 900; color: #ffffff; paint-order: stroke fill; -webkit-text-stroke: 4.5px #ffffff; text-shadow: 0 6px 20px rgba(0,0,0,.7); margin: 0 0 32px; line-height: 1.12; }
   .metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .metric-glass {
-    background: rgba(255,255,255,0.08);
-    border: 2px solid rgba(255,255,255,0.18);
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28);
     border-radius: 26px; padding: 30px 24px;
   }
   .metric-glass.win {
-    background: rgba(22,163,74,0.22);
-    border-color: #22c55e;
+    background: #ffffff;
+    border: 3px solid #16a34a;
   }
-  .m-lbl { font-size: 24px; font-weight: 700; color: #cbd5e1; margin-bottom: 8px; }
-  .m-num { font-size: 60px; font-weight: 900; color: #fef08a; line-height: 1; }
+  .m-lbl { font-size: 24px; font-weight: 700; color: #475569; margin-bottom: 8px; }
+  .m-num { font-size: 60px; font-weight: 900; color: #16a34a; line-height: 1; }
+  .metric-glass.win .m-lbl { color: #15803d; font-weight: 800; }
+  .metric-glass.win .m-num { color: #16a34a; }
 
-  /* Scene 3: Full-bleed Photo + Floating Glass Steps */
+  /* Scene 3: Full-bleed Photo + Floating White Cards */
   .glass-stack {
     position: absolute; left: 70px; right: 70px; bottom: 230px;
     display: flex; flex-direction: column; gap: 18px; z-index: 20;
   }
   .glass-step {
-    background: rgba(10, 24, 14, 0.78);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(14px);
-    border: 1.5px solid rgba(255,255,255,0.24);
-    border-left: 8px solid #22c55e;
+    border: 1.5px solid #e2e8f0;
+    border-left: 10px solid #16a34a;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.32);
     border-radius: 22px; padding: 24px 30px;
   }
-  .gs-t { font-size: 32px; font-weight: 900; color: #ffffff; paint-order: stroke fill; -webkit-text-stroke: 1.4px #ffffff; }
-  .gs-d { font-size: 24px; font-weight: 600; color: #d9f99d; margin-top: 4px; }
+  .gs-t { font-size: 32px; font-weight: 900; color: #0f172a; paint-order: stroke fill; -webkit-text-stroke: 0.8px #0f172a; }
+  .gs-d { font-size: 24px; font-weight: 700; color: #15803d; margin-top: 4px; }
+  #gs2 .gs-d { color: #16a34a; font-weight: 800; }
   .cta-bar {
     margin-top: 12px; text-align: center;
     background: #22c55e; color: #052e16;
@@ -158,10 +163,10 @@
         <div class="metric-row">
           <div class="metric-glass" id="mg1">
             <div class="m-lbl">{{data.m1Lbl|सामान्य हरी मिर्च}}</div>
-            <div class="m-num" style="color:#e2e8f0;">{{data.m1Num|₹20/kg}}</div>
+            <div class="m-num" style="color:#1e293b;">{{data.m1Num|₹20/kg}}</div>
           </div>
           <div class="metric-glass win" id="mg2">
-            <div class="m-lbl" style="color:#dcfce7;">{{data.m2Lbl|लाल-पीली मिर्च}}</div>
+            <div class="m-lbl">{{data.m2Lbl|लाल-पीली मिर्च}}</div>
             <div class="m-num">{{data.m2Num|₹120/kg}}</div>
           </div>
         </div>
