@@ -33,7 +33,8 @@ def http_json(url: str, data: dict | None = None, headers: dict | None = None, m
             return json.loads(raw) if raw else {}
     except urllib.error.HTTPError as e:
         err = e.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"HTTP {e.code} on {url}: {err}")
+        safe_url = url.split("?")[0]
+        raise RuntimeError(f"HTTP {e.code} on {safe_url}: {err}")
 
 def get_yt_access_token() -> str:
     cid = os.environ.get("YT_CLIENT_ID", "").strip()
