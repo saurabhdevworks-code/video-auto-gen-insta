@@ -186,6 +186,14 @@ def main():
 
         print(f"Rendering {mp4_path}...")
         subprocess.run(["node", "src/cli.js", "render", html_path, "-o", mp4_path], check=True)
+
+        meta_path = os.path.splitext(mp4_path)[0] + ".json"
+        with open(meta_path, "w", encoding="utf-8") as mf:
+            json.dump({
+                "title": f"{topic['title1']} | किसान बदलेगा #shorts",
+                "description": f"{topic['title1']}\n{topic['sub1']}\n\nफॉलो करें @kisanbadlega\n#shorts #kisanbadlega #farming #agriculture #indianfarmer",
+                "tags": ["shorts", "kisanbadlega", "farming", "agriculture", "indianfarmer"],
+            }, mf, ensure_ascii=False, indent=2)
         print(f"DONE: {mp4_path}")
 
 if __name__ == "__main__":

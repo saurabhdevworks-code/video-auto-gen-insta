@@ -11,6 +11,9 @@ on:
         required: false
         default: '2'
 
+permissions:
+  contents: write
+
 jobs:
   generate-daily-reels:
     runs-on: ubuntu-latest
@@ -53,3 +56,22 @@ jobs:
           name: kisan-badlega-daily-reels-${{ github.run_number }}
           path: output/kisan-badlega/daily/*.mp4
           retention-days: 30
+
+      - name: Publish daily release for public MP4 URLs (needed by Instagram Reels API)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="daily-reels-${{ github.run_number }}"
+          gh release create "$TAG" output/kisan-badlega/daily/*.mp4 --title "Daily Reels #${{ github.run_number }}" --notes "Auto-generated Kisan Badlega reels"
+
+      - name: Auto-upload to YouTube Shorts, Instagram Reels, and Facebook Reels
+        env:
+          RELEASE_TAG: daily-reels-${{ github.run_number }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ secrets.YT_PRIVACY || 'public' }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: python scripts/auto_upload.py
