@@ -61,8 +61,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="daily-reels-${{ github.run_number }}"
-          gh release create "$TAG" output/kisan-badlega/daily/*.mp4 --title "Daily Reels #${{ github.run_number }}" --notes "Auto-generated Kisan Badlega reels"
+          if ls output/kisan-badlega/daily/*.mp4 1>/dev/null 2>&1; then
+            TAG="daily-reels-${{ github.run_number }}"
+            gh release create "$TAG" output/kisan-badlega/daily/*.mp4 --title "Daily Reels #${{ github.run_number }}" --notes "Auto-generated Kisan Badlega reels"
+          else
+            echo "No MP4s rendered; skipping release."
+          fi
 
       - name: Auto-upload to YouTube Shorts, Instagram Reels, and Facebook Reels
         env:

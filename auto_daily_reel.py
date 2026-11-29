@@ -161,10 +161,25 @@ def fetch_topic_photos(row: dict, slug: str) -> list[str]:
         photos = list(FALLBACK_PHOTOS)
     return photos
 
+def _list_gemini_text_models() -> list[str]:
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={API_KEY}"
+        with urllib.request.urlopen(url, timeout=15) as resp:
+            models = json.loads(resp.read()).get("models", [])
+        out = []
+        for m in models:
+            name = (m.get("name") or "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" in methods and "flash" in name and "tts" not in name and "image" not in name:
+                out.append(name)
+        return out
+    except Exception:
+        return []
+
+
 def generate_topic_via_gemini(existing_topics: list[str], next_id: int) -> dict | None:
     if not API_KEY:
         return None
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={API_KEY}"
     prompt = (
         "Generate 1 unique, high-profit Indian agriculture/farming topic for an 18-second Hindi Reel "
         f"(DO NOT repeat any of: {', '.join(existing_topics[-15:])}). "
@@ -174,24 +189,40 @@ def generate_topic_via_gemini(existing_topics: list[str], next_id: int) -> dict 
         "profit_tag, profit_digits, bgm (one of bgm_1_desi_morning.mp3, bgm_2_mandi_profit.mp3, bgm_3_smart_agri_tech.mp3, bgm_4_kisan_documentary.mp3, bgm_5_desi_folk_groove.mp3). "
         "All text except slug/topic_name/bgm must be concise Hindi."
     )
-    payload = {"contents": [{"parts": [{"text": prompt}]}]}
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            raw = json.loads(resp.read())["candidates"][0]["content"]["parts"][0]["text"]
-        raw = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-        item = json.loads(raw)
-        item["id"] = str(next_id)
-        item["status"] = "PENDING"
-        item["rendered_at"] = ""
-        item["uploaded_at"] = ""
-        item["platforms"] = ""
-        item["video_file"] = ""
-        item["notes"] = "auto-generated via Gemini"
-        return item
-    except Exception as e:
-        print(f"Gemini topic gen skipped: {e}")
-        return None
+    payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+    candidates = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash"]
+    tried: set[str] = set()
+    idx = 0
+    while idx < len(candidates):
+        model = candidates[idx]
+        idx += 1
+        if model in tried:
+            continue
+        tried.add(model)
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={API_KEY}"
+        req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = json.loads(resp.read())["candidates"][0]["content"]["parts"][0]["text"]
+            raw = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+            item = json.loads(raw)
+            item["id"] = str(next_id)
+            item["status"] = "PENDING"
+            item["rendered_at"] = ""
+            item["uploaded_at"] = ""
+            item["platforms"] = ""
+            item["video_file"] = ""
+            item["notes"] = "auto-generated via Gemini"
+            return item
+        except urllib.error.HTTPError as e:
+            if e.code == 404 and len(tried) == len(candidates):
+                for m in _list_gemini_text_models():
+                    if m not in tried:
+                        candidates.append(m)
+            print(f"Gemini topic gen ({model}) skipped: HTTP {e.code}")
+        except Exception as e:
+            print(f"Gemini topic gen ({model}) skipped: {e}")
+    return None
 
 def strict_fit_voice(path: str, max_sec: float = 5.5) -> float:
     """Guarantee voice file duration is <= max_sec so consecutive scene voices never overlap."""
