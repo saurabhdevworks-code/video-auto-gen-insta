@@ -19,7 +19,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import edge_tts
-from gtts import gTTS
+try:
+    from gtts import gTTS
+except ImportError:
+    gTTS = None
 
 from generate_gemini_voices import synthesize as gemini_tts, fit_tempo
 

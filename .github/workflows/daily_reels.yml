@@ -34,7 +34,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install Python TTS dependencies
-        run: pip install edge-tts
+        run: pip install edge-tts gTTS gTTS
 
       - name: Ensure FFmpeg and Chrome are available
         run: |
