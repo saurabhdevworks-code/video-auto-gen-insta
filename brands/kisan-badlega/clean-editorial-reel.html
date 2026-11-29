@@ -8,12 +8,8 @@
   body {
     --duration: 18s;
     background: #ffffff;
-    background-image:
-      radial-gradient(circle at 50% 0%, rgba(22, 163, 74, 0.06) 0%, transparent 55%),
-      linear-gradient(to right, rgba(22, 163, 74, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(22, 163, 74, 0.03) 1px, transparent 1px);
-    background-size: 100% 100%, 48px 48px, 48px 48px;
-    color: #0f172a;
+    background-image: none;
+    color: #000000;
     font-family: 'Anek Devanagari', 'Pravah', system-ui, sans-serif;
     margin: 0;
     overflow: hidden;
@@ -21,38 +17,36 @@
 
   /* Subtle top progress bar */
   .progress-bar-container {
-    position: absolute; top: 0; left: 0; right: 0; height: 8px;
-    background: rgba(22, 163, 74, 0.12); z-index: 100;
+    position: absolute; top: 0; left: 0; right: 0; height: 7px;
+    background: rgba(56, 152, 0, 0.12); z-index: 100;
   }
   .progress-bar {
     height: 100%; width: 0%;
-    background: linear-gradient(90deg, #16a34a, #15803d);
+    background: #389800;
     animation: prog 18s linear forwards;
   }
   @keyframes prog { to { width: 100%; } }
 
   /* 1. Left Brand + 2. Right #Topic Tag */
   .ce-header {
-    position: absolute; top: 56px; left: 64px; right: 64px;
+    position: absolute; top: 54px; left: 64px; right: 64px;
     display: flex; align-items: center; justify-content: space-between;
     z-index: 30;
   }
-  .ce-brand { display: flex; align-items: center; gap: 18px; }
+  .ce-brand { display: flex; align-items: center; gap: 16px; }
   .ce-logo {
     width: 82px; height: 82px; border-radius: 18px;
     object-fit: cover;
-    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.18);
   }
   .ce-brand-name {
-    font-size: 38px; font-weight: 900; color: #0f172a; line-height: 1.05;
-    paint-order: stroke fill; -webkit-text-stroke: 1.2px #0f172a;
+    font-size: 38px; font-weight: 900; color: #000000; line-height: 1.05;
+    paint-order: stroke fill; -webkit-text-stroke: 1.2px #000000;
   }
-  .ce-brand-handle { font-size: 24px; font-weight: 700; color: #334155; margin-top: 2px; }
+  .ce-brand-handle { font-size: 24px; font-weight: 700; color: #111111; margin-top: 2px; }
   .ce-topic-tag {
-    background: #16a34a; color: #ffffff;
+    background: #389800; color: #ffffff;
     font-size: 28px; font-weight: 800; line-height: 1;
-    padding: 15px 26px; border-radius: 8px;
-    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.24);
+    padding: 13px 22px; border-radius: 2px;
   }
 
   /* 3. Mid Slogan Pill */
@@ -61,10 +55,9 @@
     display: flex; justify-content: center; z-index: 25;
   }
   .ce-slogan {
-    background: #15803d; color: #ffffff;
+    background: #2b8a00; color: #ffffff;
     font-size: 30px; font-weight: 800; line-height: 1.1;
     padding: 15px 38px; border-radius: 999px;
-    box-shadow: 0 10px 24px rgba(21, 128, 61, 0.25);
   }
 
   /* 4. Video Title with Highlighted Word */
@@ -74,33 +67,33 @@
   }
   .ce-title {
     font-size: 68px; font-weight: 900; line-height: 1.16;
-    color: #0f172a; margin: 0; text-wrap: balance;
-    paint-order: stroke fill; -webkit-text-stroke: 2.2px #0f172a;
+    color: #000000; margin: 0; text-wrap: balance;
+    paint-order: stroke fill; -webkit-text-stroke: 2.2px #000000;
   }
   .ce-title .hl {
-    color: #15803d;
-    paint-order: stroke fill; -webkit-text-stroke: 2.2px #15803d;
+    color: #2b8a00;
+    paint-order: stroke fill; -webkit-text-stroke: 2.2px #2b8a00;
   }
 
-  /* 5. 3 Animated Topic Photos (NO border, pro editor shadows & transitions) */
+  /* 5. 3 Animated Topic Photos (NO border, equal spacing so cards never overlap) */
   .ce-photos-stage {
-    position: absolute; top: 560px; left: 48px; right: 48px; height: 470px;
-    display: flex; align-items: center; justify-content: center; gap: 22px;
+    position: absolute; top: 565px; left: 44px; right: 44px; height: 450px;
+    display: flex; align-items: center; justify-content: center; gap: 36px;
     z-index: 20;
   }
   .ce-photo-card {
     position: relative;
-    width: 312px; height: 430px;
-    border-radius: 28px;
+    width: 286px; height: 400px;
+    border-radius: 24px;
     overflow: hidden;
     border: none;
-    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.20), 0 8px 18px rgba(15, 23, 42, 0.10);
-    background: #e2e8f0;
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.16), 0 6px 14px rgba(0, 0, 0, 0.08);
+    background: #f1f5f9;
     transform-origin: center center;
   }
-  .ce-photo-card.left { transform: rotate(-4.5deg) translateY(14px); z-index: 1; }
-  .ce-photo-card.mid  { transform: rotate(0deg) translateY(-10px); z-index: 3; }
-  .ce-photo-card.right{ transform: rotate(4.5deg) translateY(14px); z-index: 2; }
+  .ce-photo-card.left { transform: rotate(-4deg) translateY(12px); z-index: 1; }
+  .ce-photo-card.mid  { transform: rotate(0deg) translateY(-8px); z-index: 3; }
+  .ce-photo-card.right{ transform: rotate(4deg) translateY(12px); z-index: 2; }
   .ce-photo-card img {
     width: 100%; height: 100%; object-fit: cover; display: block;
     transform-origin: center center;
@@ -108,7 +101,7 @@
 
   /* 6. Lower Text Area (where green box was in mockup — NO green bg) */
   .ce-content-area {
-    position: absolute; top: 1090px; left: 72px; right: 72px; bottom: 210px;
+    position: absolute; top: 1085px; left: 72px; right: 72px; bottom: 205px;
     z-index: 22;
   }
   .beat-panel {
@@ -120,24 +113,24 @@
   /* Beat 1: Hook Story Text */
   .b1-kicker {
     display: inline-block;
-    color: #15803d; font-size: 28px; font-weight: 800;
+    color: #2b8a00; font-size: 28px; font-weight: 800;
     letter-spacing: 0.02em; margin-bottom: 16px;
-    border-bottom: 4px solid #22c55e; padding-bottom: 6px;
+    border-bottom: 4px solid #389800; padding-bottom: 6px;
   }
   .b1-sub {
     font-size: 46px; font-weight: 800; line-height: 1.32;
-    color: #0f172a; margin: 0; text-wrap: balance;
+    color: #000000; margin: 0; text-wrap: balance;
   }
   .b1-accent {
     margin-top: 28px; font-size: 32px; font-weight: 800;
-    color: #16a34a;
+    color: #2b8a00;
   }
 
   /* Beat 2: Comparison Metrics (White/Clean, Green Profit) */
   .b2-heading {
-    font-size: 48px; font-weight: 900; color: #0f172a;
+    font-size: 48px; font-weight: 900; color: #000000;
     margin: 0 0 32px; line-height: 1.15;
-    paint-order: stroke fill; -webkit-text-stroke: 1.2px #0f172a;
+    paint-order: stroke fill; -webkit-text-stroke: 1.2px #000000;
   }
   .b2-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: 100%;
@@ -146,16 +139,16 @@
     background: #ffffff;
     border: 2px solid #e2e8f0;
     border-radius: 26px; padding: 34px 24px;
-    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
   }
   .b2-card.win {
-    border: 3px solid #16a34a;
-    box-shadow: 0 18px 40px rgba(22, 163, 74, 0.14);
+    border: 3px solid #389800;
+    box-shadow: 0 16px 36px rgba(56, 152, 0, 0.14);
   }
-  .b2-lbl { font-size: 26px; font-weight: 700; color: #475569; margin-bottom: 10px; }
-  .b2-card.win .b2-lbl { color: #15803d; font-weight: 800; }
-  .b2-num { font-size: 64px; font-weight: 900; color: #1e293b; line-height: 1; }
-  .b2-card.win .b2-num { color: #16a34a; }
+  .b2-lbl { font-size: 26px; font-weight: 700; color: #334155; margin-bottom: 10px; }
+  .b2-card.win .b2-lbl { color: #2b8a00; font-weight: 800; }
+  .b2-num { font-size: 64px; font-weight: 900; color: #111111; line-height: 1; }
+  .b2-card.win .b2-num { color: #2b8a00; }
 
   /* Beat 3: Action Steps & Profit (Clean White, Green Accent, No Green BG) */
   .b3-list {
@@ -164,17 +157,17 @@
   .b3-item {
     background: #ffffff;
     border: 1.5px solid #e2e8f0;
-    border-left: 10px solid #16a34a;
+    border-left: 10px solid #389800;
     border-radius: 22px; padding: 26px 30px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
   }
-  .b3-t { font-size: 34px; font-weight: 900; color: #0f172a; line-height: 1.2; }
-  .b3-d { font-size: 26px; font-weight: 700; color: #15803d; margin-top: 6px; }
+  .b3-t { font-size: 34px; font-weight: 900; color: #000000; line-height: 1.2; }
+  .b3-d { font-size: 26px; font-weight: 700; color: #2b8a00; margin-top: 6px; }
   .b3-profit {
-    margin-top: 12px; font-size: 34px; font-weight: 900; color: #16a34a; text-align: center;
+    margin-top: 12px; font-size: 34px; font-weight: 900; color: #2b8a00; text-align: center;
   }
 
-  /* 7. Bottom Social Bar (FB, X/Twitter, IG, YT | @KisanBadlega) */
+  /* 7. Bottom Social Bar (FB, Twitter, IG, YT | @KisanBadlega) */
   .ce-social-wrap {
     position: absolute; bottom: 68px; left: 64px; right: 64px;
     display: flex; justify-content: center; z-index: 30;
@@ -182,15 +175,14 @@
   .ce-social-bar {
     display: inline-flex; align-items: center; gap: 18px;
     background: #ffffff;
-    border: 2px solid #22c55e;
-    border-radius: 14px;
-    padding: 16px 34px;
-    box-shadow: 0 10px 26px rgba(22, 163, 74, 0.12);
+    border: 1.5px solid #6cc04a;
+    border-radius: 2px;
+    padding: 15px 32px;
   }
   .ce-icons { display: inline-flex; align-items: center; gap: 14px; }
   .ce-icon { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; }
-  .ce-sep { width: 2.5px; height: 34px; background: #0f172a; margin: 0 4px; }
-  .ce-social-handle { font-size: 32px; font-weight: 900; color: #0f172a; letter-spacing: -0.01em; }
+  .ce-sep { width: 2.5px; height: 34px; background: #000000; margin: 0 4px; }
+  .ce-social-handle { font-size: 32px; font-weight: 900; color: #000000; letter-spacing: -0.01em; }
 </style>
 <script type="application/json" id="gm-data">
 {
@@ -300,19 +292,19 @@
       <div class="ce-icons">
         <!-- Facebook -->
         <span class="ce-icon" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" width="38" height="38" fill="#16a34a"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="#389800"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/></svg>
         </span>
         <!-- Twitter / Bird -->
         <span class="ce-icon" aria-label="Twitter">
-          <svg viewBox="0 0 24 24" width="38" height="38" fill="#16a34a"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M17.2 8.7c-.4.2-.8.3-1.2.3.4-.3.8-.7.9-1.2-.4.2-.9.4-1.4.5-.4-.4-1-.7-1.6-.7-1.2 0-2.2 1-2.2 2.2 0 .2 0 .3.1.5-1.8-.1-3.5-1-4.6-2.3-.2.3-.3.7-.3 1.1 0 .8.4 1.4 1 1.8-.4 0-.7-.1-1-.3v.1c0 1.1.8 2 1.8 2.2-.2.1-.4.1-.6.1-.1 0-.3 0-.4-.1.3.9 1.1 1.5 2.1 1.5-.8.6-1.7 1-2.8 1-.2 0-.4 0-.5 0 1 .6 2.1 1 3.4 1 4.1 0 6.3-3.4 6.3-6.3v-.3c.4-.3.8-.7 1.1-1.2z" fill="#ffffff"/></svg>
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="#389800"><circle cx="12" cy="12" r="10" fill="#389800"/><path d="M17.2 8.7c-.4.2-.8.3-1.2.3.4-.3.8-.7.9-1.2-.4.2-.9.4-1.4.5-.4-.4-1-.7-1.6-.7-1.2 0-2.2 1-2.2 2.2 0 .2 0 .3.1.5-1.8-.1-3.5-1-4.6-2.3-.2.3-.3.7-.3 1.1 0 .8.4 1.4 1 1.8-.4 0-.7-.1-1-.3v.1c0 1.1.8 2 1.8 2.2-.2.1-.4.1-.6.1-.1 0-.3 0-.4-.1.3.9 1.1 1.5 2.1 1.5-.8.6-1.7 1-2.8 1-.2 0-.4 0-.5 0 1 .6 2.1 1 3.4 1 4.1 0 6.3-3.4 6.3-6.3v-.3c.4-.3.8-.7 1.1-1.2z" fill="#ffffff"/></svg>
         </span>
         <!-- Instagram -->
         <span class="ce-icon" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#16a34a" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#16a34a" stroke="none"/></svg>
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#389800" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#389800" stroke="none"/></svg>
         </span>
         <!-- YouTube -->
         <span class="ce-icon" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" width="40" height="40" fill="#16a34a"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="#389800"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
         </span>
       </div>
       <div class="ce-sep"></div>
@@ -338,13 +330,13 @@ gm.timeline({ duration: 18 })
   .fromTo('#img3', { scale: 1.0 }, { scale: 1.18, ease: 'sine.inOut', duration: 6.0 }, 0)
   .to('#img3',     { scale: 1.04, ease: 'sine.inOut', duration: 6.0 }, 6.0)
   .to('#img3',     { scale: 1.24, ease: 'sine.inOut', duration: 6.0 }, 12.0)
-  // Card elevation & gentle tilt choreography per beat
-  .to('#card1', { scale: 1.07, y: -12, rotation: -2, ease: 'sine.inOut', duration: 2.2 }, 1.2)
-  .to('#card1', { scale: 1.0, y: 14, rotation: -4.5, ease: 'sine.inOut', duration: 2.0 }, 3.6)
-  .to('#card2', { scale: 1.08, y: -26, ease: 'sine.inOut', duration: 2.4 }, 6.2)
-  .to('#card2', { scale: 1.0, y: -10, ease: 'sine.inOut', duration: 2.4 }, 9.0)
-  .to('#card3', { scale: 1.07, y: -12, rotation: 2, ease: 'sine.inOut', duration: 2.4 }, 12.2)
-  .to('#card3', { scale: 1.02, y: 4, rotation: 4.5, ease: 'sine.inOut', duration: 2.6 }, 15.0);
+  // Card elevation & gentle tilt choreography per beat (capped at 1.035 so gap stays clear)
+  .to('#card1', { scale: 1.035, y: -6, rotation: -2.5, ease: 'sine.inOut', duration: 2.2 }, 1.2)
+  .to('#card1', { scale: 1.0, y: 12, rotation: -4, ease: 'sine.inOut', duration: 2.0 }, 3.6)
+  .to('#card2', { scale: 1.035, y: -18, ease: 'sine.inOut', duration: 2.4 }, 6.2)
+  .to('#card2', { scale: 1.0, y: -8, ease: 'sine.inOut', duration: 2.4 }, 9.0)
+  .to('#card3', { scale: 1.035, y: -6, rotation: 2.5, ease: 'sine.inOut', duration: 2.4 }, 12.2)
+  .to('#card3', { scale: 1.01, y: 8, rotation: 4, ease: 'sine.inOut', duration: 2.6 }, 15.0);
 
 gm.timeline('#b1')
   .from('#b1k', { y: 20, opacity: 0, duration: 0.45 }, 0.35)

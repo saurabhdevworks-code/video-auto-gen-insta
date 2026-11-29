@@ -19,6 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import edge_tts
+from gtts import gTTS
 
 from generate_gemini_voices import synthesize as gemini_tts, fit_tempo
 
@@ -123,6 +124,7 @@ def fetch_topic_photos(row: dict, slug: str) -> list[str]:
 
     headers = {"User-Agent": "KisanBadlegaBot/1.0 (https://github.com/saurabhdevworks-code/videoMaker)"}
     photos: list[str] = []
+    seen_hashes: set[str] = set()
     for url in candidate_urls:
         if len(photos) >= 3:
             break
@@ -133,6 +135,11 @@ def fetch_topic_photos(row: dict, slug: str) -> list[str]:
             with urllib.request.urlopen(req, timeout=25) as resp:
                 data = resp.read()
             if len(data) > 15000:
+                import hashlib
+                h = hashlib.sha256(data).hexdigest()
+                if h in seen_hashes:
+                    continue
+                seen_hashes.add(h)
                 with open(out_img, "wb") as f:
                     f.write(data)
                 photos.append(out_img)
@@ -210,16 +217,26 @@ def strict_fit_voice(path: str, max_sec: float = 5.5) -> float:
 async def edge_fallback(txt: str, fn: str, max_sec: float):
     raw = f"_raw_{os.path.basename(fn)}"
     last_err = None
-    for kw in ({"rate": "+6%", "pitch": "-4Hz"}, {"rate": "+6%"}, {}):
+    attempts = [
+        ("hi-IN-MadhurNeural", {"rate": "+6%", "pitch": "-4Hz"}),
+        ("hi-IN-MadhurNeural", {"rate": "+6%"}),
+        ("hi-IN-MadhurNeural", {}),
+        ("hi-IN-SwaraNeural", {}),
+    ]
+    for voice, kw in attempts:
         try:
-            await edge_tts.Communicate(txt, "hi-IN-MadhurNeural", **kw).save(raw)
-            last_err = None
-            break
+            await edge_tts.Communicate(txt, voice, **kw).save(raw)
+            if os.path.exists(raw) and os.path.getsize(raw) > 0:
+                last_err = None
+                break
         except Exception as e:
             last_err = e
             await asyncio.sleep(1)
+
     if last_err is not None:
-        raise last_err
+        print(f"edge-tts failed ({last_err}); falling back to gTTS for {fn}...")
+        gTTS(text=txt, lang="hi", tld="co.in", slow=False).save(raw)
+
     af = "highpass=f=90,lowpass=f=7500,equalizer=f=150:width_type=o:width=1.3:g=3.0,acompressor=threshold=-18dB:ratio=3:attack=15:release=120,loudnorm=I=-16:TP=-1.5:LRA=11"
     subprocess.run(["ffmpeg", "-y", "-i", raw, "-af", af, "-ar", "44100", "-b:a", "192k", fn], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if os.path.exists(raw):
@@ -312,6 +329,7 @@ def main():
         return
 
     today = datetime.datetime.now(IST).strftime("%Y%m%d")
+    gemini_exhausted = False
     for row in selected:
         slug = f"{today}_{row['id']}_{row['slug']}"
         photos = fetch_topic_photos(row, slug)
@@ -319,13 +337,15 @@ def main():
         voice_files = []
         for vi, (txt, max_sec) in enumerate(build_voices_script(row), start=1):
             vfile = f"_daily_{slug}_v{vi}.mp3"
-            if API_KEY:
+            if API_KEY and not gemini_exhausted:
                 try:
                     gemini_tts(txt, vfile, max_sec)
                     strict_fit_voice(vfile, max_sec)
-                    time.sleep(16)
+                    time.sleep(22)
                 except urllib.error.HTTPError as e:
                     if e.code == 429:
+                        print(f"Gemini TTS rate/quota limit (429) on {vfile}; switching to fallback TTS for remaining clips.")
+                        gemini_exhausted = True
                         asyncio.run(edge_fallback(txt, vfile, max_sec))
                     else:
                         raise
