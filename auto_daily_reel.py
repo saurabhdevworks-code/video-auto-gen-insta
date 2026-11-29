@@ -25,7 +25,9 @@ from generate_gemini_voices import synthesize as gemini_tts, fit_tempo
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CSV_PATH = "topics.csv"
-TEMPLATE_PATH = os.path.join("brands", "kisan-badlega", "clean-editorial-reel.html")
+TEMPLATE_CLEAN = os.path.join("brands", "kisan-badlega", "clean-editorial-reel.html")
+TEMPLATE_SPLIT = os.path.join("brands", "kisan-badlega", "editorial-split-reel.html")
+TEMPLATE_PATH = TEMPLATE_CLEAN
 OUT_DIR = os.path.join("output", "kisan-badlega", "daily")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
@@ -250,8 +252,8 @@ def build_voices_script(row: dict) -> list[tuple[str, float]]:
         (f"बस {row['step1_t']} और {row['step2_t']} अपनाकर {row['profit_digits']} कमाएं! किसान बदलेगा को फ़ॉलो करें!", 5.4),
     ]
 
-def build_html(row: dict, photos: list[str], voice_files: list[str], out_html: str):
-    with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
+def build_html(row: dict, photos: list[str], voice_files: list[str], out_html: str, template_path: str = TEMPLATE_PATH):
+    with open(template_path, "r", encoding="utf-8") as f:
         html = f.read()
 
     # Point relative brand paths cleanly from repo root
@@ -274,33 +276,55 @@ def build_html(row: dict, photos: list[str], voice_files: list[str], out_html: s
     )
     html = html.replace("<body>", "<body>" + audio_block, 1)
 
-    words = row["hook_title"].split()
-    mid = max(1, len(words) // 2)
     # Update #gm-data JSON directly so {{data.*}} resolves cleanly
-    gm_data = {
-        "title": f"Kisan Badlega — {row['topic_name']}",
-        "tag": row["badge"].split("•")[0].strip(),
-        "slogan": "किसान बदलेगा, तो देश बदलेगा!",
-        "titlePrefix": " ".join(words[:mid]),
-        "titleHighlight": " ".join(words[mid:mid+2]),
-        "titleSuffix": " ".join(words[mid+2:]),
-        "photo1": photos[0],
-        "photo2": photos[1],
-        "photo3": photos[2],
-        "kicker1": row["badge"],
-        "sub1": row["sub_title"],
-        "accent1": "जानिए असली कमाई का गणित",
-        "title2": f"{row['hi_label']} — {row['hi_foot']}",
-        "m1Lbl": row["base_label"],
-        "m1Num": row["base_num"],
-        "m2Lbl": row["hi_label"],
-        "m2Num": row["hi_num"],
-        "step1T": f"1. {row['step1_t']}",
-        "step1D": row["step1_d"],
-        "step2T": f"2. {row['step2_t']}",
-        "step2D": row["step2_d"],
-        "profitText": f"{row['profit_tag']}: {row['profit_digits']}",
-    }
+    if template_path.endswith("clean-editorial-reel.html"):
+        words = row["hook_title"].split()
+        mid = max(1, len(words) // 2)
+        gm_data = {
+            "title": f"Kisan Badlega — {row['topic_name']}",
+            "tag": row["badge"].split("•")[0].strip(),
+            "slogan": "किसान बदलेगा, तो देश बदलेगा!",
+            "titlePrefix": " ".join(words[:mid]),
+            "titleHighlight": " ".join(words[mid:mid+2]),
+            "titleSuffix": " ".join(words[mid+2:]),
+            "photo1": photos[0],
+            "photo2": photos[1],
+            "photo3": photos[2],
+            "kicker1": row["badge"],
+            "sub1": row["sub_title"],
+            "accent1": "जानिए असली कमाई का गणित",
+            "title2": f"{row['hi_label']} — {row['hi_foot']}",
+            "m1Lbl": row["base_label"],
+            "m1Num": row["base_num"],
+            "m2Lbl": row["hi_label"],
+            "m2Num": row["hi_num"],
+            "step1T": f"1. {row['step1_t']}",
+            "step1D": row["step1_d"],
+            "step2T": f"2. {row['step2_t']}",
+            "step2D": row["step2_d"],
+            "profitText": f"{row['profit_tag']}: {row['profit_digits']}",
+        }
+    else:
+        gm_data = {
+            "title": f"Kisan Badlega — {row['topic_name']}",
+            "tag": "ग्राउंड रिपोर्ट",
+            "photo1": photos[0],
+            "photo2": photos[1],
+            "photo3": photos[2],
+            "kicker1": row["badge"],
+            "title1": row["hook_title"],
+            "sub1": row["sub_title"],
+            "title2": f"{row['hi_label']} — {row['hi_foot']}",
+            "m1Lbl": row["base_label"],
+            "m1Num": row["base_num"],
+            "m2Lbl": row["hi_label"],
+            "m2Num": row["hi_num"],
+            "step1T": f"1. {row['step1_t']}",
+            "step1D": row["step1_d"],
+            "step2T": f"2. {row['step2_t']}",
+            "step2D": f"{row['profit_tag']}: {row['profit_digits']}",
+            "cta": "फॉलो करें • @kisanbadlega",
+        }
     start_marker = '<script type="application/json" id="gm-data">'
     end_marker = "</script>"
     s_idx = html.find(start_marker)
@@ -337,7 +361,9 @@ def main():
 
     today = datetime.datetime.now(IST).strftime("%Y%m%d")
     gemini_exhausted = False
-    for row in selected:
+    for idx, row in enumerate(selected):
+        tpl = TEMPLATE_CLEAN if idx % 2 == 0 else TEMPLATE_SPLIT
+        print(f"\n=== Video {idx + 1}: {row['slug']} using {os.path.basename(tpl)} ===")
         slug = f"{today}_{row['id']}_{row['slug']}"
         photos = fetch_topic_photos(row, slug)
 
@@ -362,7 +388,7 @@ def main():
 
         html_path = f"_daily_{slug}.html"
         mp4_path = os.path.join(OUT_DIR, f"kisan_{slug}.mp4")
-        build_html(row, photos, voice_files, html_path)
+        build_html(row, photos, voice_files, html_path, template_path=tpl)
 
         print(f"Rendering {mp4_path}...")
         subprocess.run(["node", "src/cli.js", "render", html_path, "-o", mp4_path], check=True)
