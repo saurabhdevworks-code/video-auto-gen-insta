@@ -177,26 +177,35 @@ def _list_gemini_text_models() -> list[str]:
         return []
 
 
-def _current_indian_season() -> tuple[str, int]:
-    now = datetime.datetime.now()
+def _current_indian_season() -> tuple[str, str, int, int]:
+    now = datetime.datetime.now(IST)
     m = now.month
+    month_name = now.strftime("%B")
     if m in (10, 11, 12, 1, 2):
         season = "Rabi (Winter)"
     elif m in (3, 4, 5):
         season = "Zaid (Summer)"
     else:
         season = "Kharif (Monsoon)"
-    return season, now.year
+    return month_name, season, m, now.year
+
+
+def _row_matches_month(row: dict, month_num: int) -> bool:
+    raw = (row.get("month") or "").strip().lower()
+    if not raw or raw == "all":
+        return True
+    parts = [p.strip() for p in raw.split(",") if p.strip()]
+    return str(month_num) in parts
 
 
 def generate_topic_via_gemini(existing_topics: list[str], next_id: int) -> dict | None:
     if not API_KEY:
         return None
-    season, year = _current_indian_season()
-    angle = ["Best Varieties", "Top Varieties", f"New Varieties {year}"][next_id % 3]
+    month_name, season, month_num, year = _current_indian_season()
+    angle = ["Best Varieties", "Top Varieties", f"New Varieties {year}", f"{month_name} Planting Guide"][next_id % 4]
     prompt = (
         f"Generate 1 unique Indian agriculture topic for an 18-second Hindi Reel focused on "
-        f"current season '{season}' and category '{angle}' (real ICAR/IARI/state university or top hybrid crop varieties in India) "
+        f"current month '{month_name} {year}' ({season}) and category '{angle}' (real ICAR/IARI/state university or top hybrid crop varieties in India) "
         f"(DO NOT repeat any of: {', '.join(existing_topics[-15:])}). "
         "Return ONLY valid JSON with exact keys: "
         "slug, topic_name, badge, hook_title, sub_title, base_label, base_num, base_foot, "
@@ -228,6 +237,7 @@ def generate_topic_via_gemini(existing_topics: list[str], next_id: int) -> dict 
             item["platforms"] = ""
             item["video_file"] = ""
             item["notes"] = "auto-generated via Gemini"
+            item["month"] = str(month_num)
             return item
         except urllib.error.HTTPError as e:
             if e.code == 404 and len(tried) == len(candidates):
@@ -392,7 +402,13 @@ def main():
     ensure_sfx()
     os.makedirs(OUT_DIR, exist_ok=True)
     fieldnames, rows = load_csv(CSV_PATH)
-    pending = [r for r in rows if r.get("status", "").strip().upper() == "PENDING"]
+    cur_month = datetime.datetime.now(IST).month
+    all_pending = [r for r in rows if r.get("status", "").strip().upper() == "PENDING"]
+    # Prioritize exact-month topics first, then 'all'-month topics, then any remaining PENDING topics
+    exact_month = [r for r in all_pending if (r.get("month") or "").strip().lower() not in ("", "all") and _row_matches_month(r, cur_month)]
+    any_month = [r for r in all_pending if r not in exact_month and _row_matches_month(r, cur_month)]
+    other_pending = [r for r in all_pending if r not in exact_month and r not in any_month]
+    pending = exact_month + any_month + other_pending
 
     while len(pending) < args.count:
         next_id = max([int(r["id"]) for r in rows if r.get("id", "").isdigit()] + [0]) + 1
