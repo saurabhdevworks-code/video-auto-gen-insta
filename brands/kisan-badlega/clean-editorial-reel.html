@@ -33,22 +33,23 @@
     display: flex; align-items: center; justify-content: space-between;
     z-index: 30;
   }
-  .ce-brand { display: inline-flex; align-items: center; gap: 16px; }
-  .ce-brand > div { display: flex; flex-direction: column; justify-content: center; }
+  .ce-brand { display: inline-flex; align-items: center; gap: 14px; }
+  .ce-brand > div { display: flex; flex-direction: column; justify-content: center; padding-top: 6px; }
   .ce-logo {
-    width: 82px; height: 82px; border-radius: 18px;
+    width: 88px; height: 88px; border-radius: 18px;
     object-fit: cover; display: block;
   }
   .ce-brand-name {
-    font-size: 38px; font-weight: 900; color: #000000; line-height: 1.05;
-    paint-order: stroke fill; -webkit-text-stroke: 1.2px #000000;
+    font-size: 38px; font-weight: 900; color: #000000; line-height: 0.95;
+    paint-order: stroke fill; -webkit-text-stroke: 1.8px #000000;
   }
-  .ce-brand-handle { font-size: 24px; font-weight: 700; color: #111111; line-height: 1.1; margin-top: 2px; }
+  .ce-brand-handle { font-size: 24px; font-weight: 700; color: #111111; line-height: 1; margin-top: 6px; }
   .ce-topic-tag {
     display: inline-flex; align-items: center; justify-content: center;
     background: #389800; color: #ffffff;
-    font-size: 28px; font-weight: 800; line-height: 1;
-    padding: 13px 22px 11px; border-radius: 2px;
+    font-size: 28px; font-weight: 900; line-height: 0.85;
+    paint-order: stroke fill; -webkit-text-stroke: 1.4px #ffffff;
+    padding: 18px 24px 10px; border-radius: 2px;
   }
 
   /* 3. Mid Slogan Pill */
@@ -59,23 +60,24 @@
   .ce-slogan {
     display: inline-flex; align-items: center; justify-content: center;
     background: #2b8a00; color: #ffffff;
-    font-size: 30px; font-weight: 800; line-height: 1;
-    padding: 16px 38px 13px; border-radius: 999px;
+    font-size: 30px; font-weight: 900; line-height: 0.85;
+    paint-order: stroke fill; -webkit-text-stroke: 1.4px #ffffff;
+    padding: 20px 40px 10px; border-radius: 999px;
   }
 
   /* 4. Video Title with Highlighted Word */
   .ce-title-wrap {
-    position: absolute; top: 318px; left: 64px; right: 64px;
+    position: absolute; top: 316px; left: 56px; right: 56px;
     text-align: center; z-index: 25;
   }
   .ce-title {
-    font-size: 68px; font-weight: 900; line-height: 1.16;
+    font-size: 74px; font-weight: 900; line-height: 1.14;
     color: #000000; margin: 0; text-wrap: balance;
-    paint-order: stroke fill; -webkit-text-stroke: 2.2px #000000;
+    paint-order: stroke fill; -webkit-text-stroke: 5.5px #000000;
   }
   .ce-title .hl {
     color: #2b8a00;
-    paint-order: stroke fill; -webkit-text-stroke: 2.2px #2b8a00;
+    paint-order: stroke fill; -webkit-text-stroke: 5.5px #2b8a00;
   }
 
   /* 5. 3 Animated Topic Photos (NO border, equal spacing so cards never overlap) */
