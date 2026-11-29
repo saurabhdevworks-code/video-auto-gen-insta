@@ -25,7 +25,7 @@ from generate_gemini_voices import synthesize as gemini_tts, fit_tempo
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CSV_PATH = "topics.csv"
-TEMPLATE_PATH = os.path.join("brands", "kisan-badlega", "editorial-split-reel.html")
+TEMPLATE_PATH = os.path.join("brands", "kisan-badlega", "clean-editorial-reel.html")
 OUT_DIR = os.path.join("output", "kisan-badlega", "daily")
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 
@@ -245,9 +245,9 @@ async def edge_fallback(txt: str, fn: str, max_sec: float):
 
 def build_voices_script(row: dict) -> list[tuple[str, float]]:
     return [
-        (f"किसान भाइयों! {row['hook_title']}!", 5.4),
-        (f"{row['base_label']} {row['base_num']}, पर {row['hi_label']} {row['hi_num']} तक बिकता है!", 5.4),
-        (f"{row['step1_t']} और {row['step2_t']} अपनाएं! किसान बदलेगा को फ़ॉलो करें!", 5.4),
+        (f"पुरानी फसलें छोड़िए! {row['hook_title']} — जानिए असली फ़ॉर्मूला!", 5.4),
+        (f"जहाँ {row['base_label']} सिर्फ़ {row['base_num']} मिलता है, वहीं {row['hi_label']} {row['hi_num']} तक जाता है — {row['hi_foot']}", 5.4),
+        (f"बस {row['step1_t']} और {row['step2_t']} अपनाकर {row['profit_digits']} कमाएं! किसान बदलेगा को फ़ॉलो करें!", 5.4),
     ]
 
 def build_html(row: dict, photos: list[str], voice_files: list[str], out_html: str):
@@ -256,6 +256,7 @@ def build_html(row: dict, photos: list[str], voice_files: list[str], out_html: s
 
     # Point relative brand paths cleanly from repo root
     html = html.replace('href="kit.css"', 'href="brands/kisan-badlega/kit.css"')
+    html = html.replace('src="assets/kisan_logo.png"', 'src="brands/kisan-badlega/assets/kisan_logo.png"')
     html = html.replace(
         'src="parts/header.html"',
         'src="brands/kisan-badlega/parts/header.html" logo="brands/kisan-badlega/assets/kisan_logo.png"',
@@ -273,16 +274,22 @@ def build_html(row: dict, photos: list[str], voice_files: list[str], out_html: s
     )
     html = html.replace("<body>", "<body>" + audio_block, 1)
 
+    words = row["hook_title"].split()
+    mid = max(1, len(words) // 2)
     # Update #gm-data JSON directly so {{data.*}} resolves cleanly
     gm_data = {
         "title": f"Kisan Badlega — {row['topic_name']}",
-        "tag": "ग्राउंड रिपोर्ट",
+        "tag": row["badge"].split("•")[0].strip(),
+        "slogan": "किसान बदलेगा, तो देश बदलेगा!",
+        "titlePrefix": " ".join(words[:mid]),
+        "titleHighlight": " ".join(words[mid:mid+2]),
+        "titleSuffix": " ".join(words[mid+2:]),
         "photo1": photos[0],
         "photo2": photos[1],
         "photo3": photos[2],
         "kicker1": row["badge"],
-        "title1": row["hook_title"],
         "sub1": row["sub_title"],
+        "accent1": "जानिए असली कमाई का गणित",
         "title2": f"{row['hi_label']} — {row['hi_foot']}",
         "m1Lbl": row["base_label"],
         "m1Num": row["base_num"],
@@ -291,8 +298,8 @@ def build_html(row: dict, photos: list[str], voice_files: list[str], out_html: s
         "step1T": f"1. {row['step1_t']}",
         "step1D": row["step1_d"],
         "step2T": f"2. {row['step2_t']}",
-        "step2D": f"{row['profit_tag']}: {row['profit_digits']}",
-        "cta": "फॉलो करें • @kisanbadlega",
+        "step2D": row["step2_d"],
+        "profitText": f"{row['profit_tag']}: {row['profit_digits']}",
     }
     start_marker = '<script type="application/json" id="gm-data">'
     end_marker = "</script>"
