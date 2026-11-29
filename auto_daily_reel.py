@@ -378,13 +378,11 @@ def main():
                     gemini_tts(txt, vfile, max_sec)
                     strict_fit_voice(vfile, max_sec)
                     time.sleep(22)
-                except urllib.error.HTTPError as e:
-                    if e.code == 429:
-                        print(f"Gemini TTS rate/quota limit (429) on {vfile}; switching to fallback TTS for remaining clips.")
+                except Exception as e:
+                    if isinstance(e, urllib.error.HTTPError) and e.code == 429:
                         gemini_exhausted = True
-                        asyncio.run(edge_fallback(txt, vfile, max_sec))
-                    else:
-                        raise
+                    print(f"Gemini TTS failed ({e}) on {vfile}; using fallback TTS.")
+                    asyncio.run(edge_fallback(txt, vfile, max_sec))
             else:
                 asyncio.run(edge_fallback(txt, vfile, max_sec))
             voice_files.append(vfile)
