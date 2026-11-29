@@ -177,11 +177,26 @@ def _list_gemini_text_models() -> list[str]:
         return []
 
 
+def _current_indian_season() -> tuple[str, int]:
+    now = datetime.datetime.now()
+    m = now.month
+    if m in (10, 11, 12, 1, 2):
+        season = "Rabi (Winter)"
+    elif m in (3, 4, 5):
+        season = "Zaid (Summer)"
+    else:
+        season = "Kharif (Monsoon)"
+    return season, now.year
+
+
 def generate_topic_via_gemini(existing_topics: list[str], next_id: int) -> dict | None:
     if not API_KEY:
         return None
+    season, year = _current_indian_season()
+    angle = ["Best Varieties", "Top Varieties", f"New Varieties {year}"][next_id % 3]
     prompt = (
-        "Generate 1 unique, high-profit Indian agriculture/farming topic for an 18-second Hindi Reel "
+        f"Generate 1 unique Indian agriculture topic for an 18-second Hindi Reel focused on "
+        f"current season '{season}' and category '{angle}' (real ICAR/IARI/state university or top hybrid crop varieties in India) "
         f"(DO NOT repeat any of: {', '.join(existing_topics[-15:])}). "
         "Return ONLY valid JSON with exact keys: "
         "slug, topic_name, badge, hook_title, sub_title, base_label, base_num, base_foot, "
