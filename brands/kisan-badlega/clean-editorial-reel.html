@@ -33,20 +33,22 @@
     display: flex; align-items: center; justify-content: space-between;
     z-index: 30;
   }
-  .ce-brand { display: flex; align-items: center; gap: 16px; }
+  .ce-brand { display: inline-flex; align-items: center; gap: 16px; }
+  .ce-brand > div { display: flex; flex-direction: column; justify-content: center; }
   .ce-logo {
     width: 82px; height: 82px; border-radius: 18px;
-    object-fit: cover;
+    object-fit: cover; display: block;
   }
   .ce-brand-name {
     font-size: 38px; font-weight: 900; color: #000000; line-height: 1.05;
     paint-order: stroke fill; -webkit-text-stroke: 1.2px #000000;
   }
-  .ce-brand-handle { font-size: 24px; font-weight: 700; color: #111111; margin-top: 2px; }
+  .ce-brand-handle { font-size: 24px; font-weight: 700; color: #111111; line-height: 1.1; margin-top: 2px; }
   .ce-topic-tag {
+    display: inline-flex; align-items: center; justify-content: center;
     background: #389800; color: #ffffff;
     font-size: 28px; font-weight: 800; line-height: 1;
-    padding: 13px 22px; border-radius: 2px;
+    padding: 13px 22px 11px; border-radius: 2px;
   }
 
   /* 3. Mid Slogan Pill */
@@ -55,9 +57,10 @@
     display: flex; justify-content: center; z-index: 25;
   }
   .ce-slogan {
+    display: inline-flex; align-items: center; justify-content: center;
     background: #2b8a00; color: #ffffff;
-    font-size: 30px; font-weight: 800; line-height: 1.1;
-    padding: 15px 38px; border-radius: 999px;
+    font-size: 30px; font-weight: 800; line-height: 1;
+    padding: 16px 38px 13px; border-radius: 999px;
   }
 
   /* 4. Video Title with Highlighted Word */
