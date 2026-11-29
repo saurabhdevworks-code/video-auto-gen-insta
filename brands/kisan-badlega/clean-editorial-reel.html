@@ -1,0 +1,373 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="18">
+<head>
+<meta charset="utf-8">
+<title>{{data.title|Kisan Badlega — Clean Editorial Reel}}</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  body {
+    --duration: 18s;
+    background: #ffffff;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(22, 163, 74, 0.06) 0%, transparent 55%),
+      linear-gradient(to right, rgba(22, 163, 74, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22, 163, 74, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+    color: #0f172a;
+    font-family: 'Anek Devanagari', 'Pravah', system-ui, sans-serif;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  /* Subtle top progress bar */
+  .progress-bar-container {
+    position: absolute; top: 0; left: 0; right: 0; height: 8px;
+    background: rgba(22, 163, 74, 0.12); z-index: 100;
+  }
+  .progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #16a34a, #15803d);
+    animation: prog 18s linear forwards;
+  }
+  @keyframes prog { to { width: 100%; } }
+
+  /* 1. Left Brand + 2. Right #Topic Tag */
+  .ce-header {
+    position: absolute; top: 56px; left: 64px; right: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 30;
+  }
+  .ce-brand { display: flex; align-items: center; gap: 18px; }
+  .ce-logo {
+    width: 82px; height: 82px; border-radius: 18px;
+    object-fit: cover;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.18);
+  }
+  .ce-brand-name {
+    font-size: 38px; font-weight: 900; color: #0f172a; line-height: 1.05;
+    paint-order: stroke fill; -webkit-text-stroke: 1.2px #0f172a;
+  }
+  .ce-brand-handle { font-size: 24px; font-weight: 700; color: #334155; margin-top: 2px; }
+  .ce-topic-tag {
+    background: #16a34a; color: #ffffff;
+    font-size: 28px; font-weight: 800; line-height: 1;
+    padding: 15px 26px; border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.24);
+  }
+
+  /* 3. Mid Slogan Pill */
+  .ce-slogan-wrap {
+    position: absolute; top: 224px; left: 64px; right: 64px;
+    display: flex; justify-content: center; z-index: 25;
+  }
+  .ce-slogan {
+    background: #15803d; color: #ffffff;
+    font-size: 30px; font-weight: 800; line-height: 1.1;
+    padding: 15px 38px; border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(21, 128, 61, 0.25);
+  }
+
+  /* 4. Video Title with Highlighted Word */
+  .ce-title-wrap {
+    position: absolute; top: 318px; left: 64px; right: 64px;
+    text-align: center; z-index: 25;
+  }
+  .ce-title {
+    font-size: 68px; font-weight: 900; line-height: 1.16;
+    color: #0f172a; margin: 0; text-wrap: balance;
+    paint-order: stroke fill; -webkit-text-stroke: 2.2px #0f172a;
+  }
+  .ce-title .hl {
+    color: #15803d;
+    paint-order: stroke fill; -webkit-text-stroke: 2.2px #15803d;
+  }
+
+  /* 5. 3 Animated Topic Photos (NO border, pro editor shadows & transitions) */
+  .ce-photos-stage {
+    position: absolute; top: 560px; left: 48px; right: 48px; height: 470px;
+    display: flex; align-items: center; justify-content: center; gap: 22px;
+    z-index: 20;
+  }
+  .ce-photo-card {
+    position: relative;
+    width: 312px; height: 430px;
+    border-radius: 28px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.20), 0 8px 18px rgba(15, 23, 42, 0.10);
+    background: #e2e8f0;
+    transform-origin: center center;
+  }
+  .ce-photo-card.left { transform: rotate(-4.5deg) translateY(14px); z-index: 1; }
+  .ce-photo-card.mid  { transform: rotate(0deg) translateY(-10px); z-index: 3; }
+  .ce-photo-card.right{ transform: rotate(4.5deg) translateY(14px); z-index: 2; }
+  .ce-photo-card img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transform-origin: center center;
+  }
+
+  /* 6. Lower Text Area (where green box was in mockup — NO green bg) */
+  .ce-content-area {
+    position: absolute; top: 1090px; left: 72px; right: 72px; bottom: 210px;
+    z-index: 22;
+  }
+  .beat-panel {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+  }
+
+  /* Beat 1: Hook Story Text */
+  .b1-kicker {
+    display: inline-block;
+    color: #15803d; font-size: 28px; font-weight: 800;
+    letter-spacing: 0.02em; margin-bottom: 16px;
+    border-bottom: 4px solid #22c55e; padding-bottom: 6px;
+  }
+  .b1-sub {
+    font-size: 46px; font-weight: 800; line-height: 1.32;
+    color: #0f172a; margin: 0; text-wrap: balance;
+  }
+  .b1-accent {
+    margin-top: 28px; font-size: 32px; font-weight: 800;
+    color: #16a34a;
+  }
+
+  /* Beat 2: Comparison Metrics (White/Clean, Green Profit) */
+  .b2-heading {
+    font-size: 48px; font-weight: 900; color: #0f172a;
+    margin: 0 0 32px; line-height: 1.15;
+    paint-order: stroke fill; -webkit-text-stroke: 1.2px #0f172a;
+  }
+  .b2-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: 100%;
+  }
+  .b2-card {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 26px; padding: 34px 24px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+  }
+  .b2-card.win {
+    border: 3px solid #16a34a;
+    box-shadow: 0 18px 40px rgba(22, 163, 74, 0.14);
+  }
+  .b2-lbl { font-size: 26px; font-weight: 700; color: #475569; margin-bottom: 10px; }
+  .b2-card.win .b2-lbl { color: #15803d; font-weight: 800; }
+  .b2-num { font-size: 64px; font-weight: 900; color: #1e293b; line-height: 1; }
+  .b2-card.win .b2-num { color: #16a34a; }
+
+  /* Beat 3: Action Steps & Profit (Clean White, Green Accent, No Green BG) */
+  .b3-list {
+    width: 100%; display: flex; flex-direction: column; gap: 22px; text-align: left;
+  }
+  .b3-item {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-left: 10px solid #16a34a;
+    border-radius: 22px; padding: 26px 30px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  }
+  .b3-t { font-size: 34px; font-weight: 900; color: #0f172a; line-height: 1.2; }
+  .b3-d { font-size: 26px; font-weight: 700; color: #15803d; margin-top: 6px; }
+  .b3-profit {
+    margin-top: 12px; font-size: 34px; font-weight: 900; color: #16a34a; text-align: center;
+  }
+
+  /* 7. Bottom Social Bar (FB, X/Twitter, IG, YT | @KisanBadlega) */
+  .ce-social-wrap {
+    position: absolute; bottom: 68px; left: 64px; right: 64px;
+    display: flex; justify-content: center; z-index: 30;
+  }
+  .ce-social-bar {
+    display: inline-flex; align-items: center; gap: 18px;
+    background: #ffffff;
+    border: 2px solid #22c55e;
+    border-radius: 14px;
+    padding: 16px 34px;
+    box-shadow: 0 10px 26px rgba(22, 163, 74, 0.12);
+  }
+  .ce-icons { display: inline-flex; align-items: center; gap: 14px; }
+  .ce-icon { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; }
+  .ce-sep { width: 2.5px; height: 34px; background: #0f172a; margin: 0 4px; }
+  .ce-social-handle { font-size: 32px; font-weight: 900; color: #0f172a; letter-spacing: -0.01em; }
+</style>
+<script type="application/json" id="gm-data">
+{
+  "title": "Kisan Badlega — Clean Editorial Reel",
+  "tag": "स्मार्ट किसान",
+  "slogan": "किसान बदलेगा, तो देश बदलेगा!",
+  "titlePrefix": "क्या खेती से किसान",
+  "titleHighlight": "करोड़पति",
+  "titleSuffix": "बन सकता है?",
+  "photo1": "../../projects/kisan-badlega-capsicum/assets/topics/capsicum_hero.jpg",
+  "photo2": "../../projects/kisan-badlega-capsicum/assets/topics/capsicum_harvest.jpg",
+  "photo3": "../../projects/kisan-badlega-capsicum/assets/topics/polyhouse_inside.jpg",
+  "kicker1": "पॉलीहाउस स्पेशल",
+  "sub1": "सही तकनीक और हाई-वैल्यू फसल से 1 एकड़ में भी लाखों का मुनाफ़ा मुमकिन है।",
+  "accent1": "जानिए असली कमाई का गणित",
+  "title2": "मंडी रेट में 6 गुना फ़र्क़",
+  "m1Lbl": "सामान्य हरी मिर्च",
+  "m1Num": "₹20/kg",
+  "m2Lbl": "लाल-पीली मिर्च",
+  "m2Num": "₹120/kg",
+  "step1T": "1. उठी क्यारियां + मल्चिंग",
+  "step1D": "खरपतवार से आज़ादी और मज़बूत जड़ें",
+  "step2T": "2. ड्रिप से फर्टिगेशन",
+  "step2D": "पानी व खाद की 50% तक बचत",
+  "profitText": "अनुमानित शुद्ध मुनाफ़ा: ₹10 लाख+ / एकड़"
+}
+</script>
+</head>
+<body>
+  <div class="progress-bar-container"><div class="progress-bar"></div></div>
+
+  <!-- 1. Left Logo + Text | 2. Right # Topic Name -->
+  <header class="ce-header" id="ceHeader">
+    <div class="ce-brand">
+      <img class="ce-logo" src="assets/kisan_logo.png" alt="Kisan Badlega">
+      <div>
+        <div class="ce-brand-name">किसान बदलेगा</div>
+        <div class="ce-brand-handle">@KisanBadlega</div>
+      </div>
+    </div>
+    <div class="ce-topic-tag"># {{data.tag|स्मार्ट किसान}}</div>
+  </header>
+
+  <!-- 3. Mid Channel Slogan -->
+  <div class="ce-slogan-wrap" id="ceSlogan">
+    <div class="ce-slogan">{{data.slogan|किसान बदलेगा, तो देश बदलेगा!}}</div>
+  </div>
+
+  <!-- 4. Video Title with Highlighted Word -->
+  <div class="ce-title-wrap" id="ceTitle">
+    <h1 class="ce-title">{{data.titlePrefix|क्या खेती से किसान}} <span class="hl">{{data.titleHighlight|करोड़पति}}</span> {{data.titleSuffix|बन सकता है?}}</h1>
+  </div>
+
+  <!-- 5. 3 Animated Topic Photos (No Borders) -->
+  <div class="ce-photos-stage">
+    <div class="ce-photo-card left" id="card1">
+      <img id="img1" src="{{data.photo1|../../projects/kisan-badlega-capsicum/assets/topics/capsicum_hero.jpg}}" alt="Topic Photo 1">
+    </div>
+    <div class="ce-photo-card mid" id="card2">
+      <img id="img2" src="{{data.photo2|../../projects/kisan-badlega-capsicum/assets/topics/capsicum_harvest.jpg}}" alt="Topic Photo 2">
+    </div>
+    <div class="ce-photo-card right" id="card3">
+      <img id="img3" src="{{data.photo3|../../projects/kisan-badlega-capsicum/assets/topics/polyhouse_inside.jpg}}" alt="Topic Photo 3">
+    </div>
+  </div>
+
+  <!-- 6. Text Area (No Green BG) across 3 Story Beats -->
+  <main class="ce-content-area">
+    <section class="beat-panel" id="b1" data-start="0" data-duration="6.0">
+      <div class="b1-kicker" id="b1k">{{data.kicker1|पॉलीहाउस स्पेशल}}</div>
+      <p class="b1-sub" id="b1s">{{data.sub1|सही तकनीक और हाई-वैल्यू फसल से 1 एकड़ में भी लाखों का मुनाफ़ा मुमकिन है।}}</p>
+      <div class="b1-accent" id="b1a">{{data.accent1|जानिए असली कमाई का गणित}}</div>
+    </section>
+
+    <section class="beat-panel" id="b2" data-start="6.0" data-duration="6.0">
+      <h2 class="b2-heading" id="b2h">{{data.title2|मंडी रेट में 6 गुना फ़र्क़}}</h2>
+      <div class="b2-grid">
+        <div class="b2-card" id="b2c1">
+          <div class="b2-lbl">{{data.m1Lbl|सामान्य हरी मिर्च}}</div>
+          <div class="b2-num">{{data.m1Num|₹20/kg}}</div>
+        </div>
+        <div class="b2-card win" id="b2c2">
+          <div class="b2-lbl">{{data.m2Lbl|लाल-पीली मिर्च}}</div>
+          <div class="b2-num">{{data.m2Num|₹120/kg}}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="beat-panel" id="b3" data-start="12.0" data-duration="6.0">
+      <div class="b3-list">
+        <div class="b3-item" id="b3i1">
+          <div class="b3-t">{{data.step1T|1. उठी क्यारियां + मल्चिंग}}</div>
+          <div class="b3-d">{{data.step1D|खरपतवार से आज़ादी और मज़बूत जड़ें}}</div>
+        </div>
+        <div class="b3-item" id="b3i2">
+          <div class="b3-t">{{data.step2T|2. ड्रिप से फर्टिगेशन}}</div>
+          <div class="b3-d">{{data.step2D|पानी व खाद की 50% तक बचत}}</div>
+        </div>
+      </div>
+      <div class="b3-profit" id="b3p">{{data.profitText|अनुमानित शुद्ध मुनाफ़ा: ₹10 लाख+ / एकड़}}</div>
+    </section>
+  </main>
+
+  <!-- 7. Social Handles Footer -->
+  <footer class="ce-social-wrap" id="ceSocial">
+    <div class="ce-social-bar">
+      <div class="ce-icons">
+        <!-- Facebook -->
+        <span class="ce-icon" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="#16a34a"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        </span>
+        <!-- Twitter / Bird -->
+        <span class="ce-icon" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="#16a34a"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M17.2 8.7c-.4.2-.8.3-1.2.3.4-.3.8-.7.9-1.2-.4.2-.9.4-1.4.5-.4-.4-1-.7-1.6-.7-1.2 0-2.2 1-2.2 2.2 0 .2 0 .3.1.5-1.8-.1-3.5-1-4.6-2.3-.2.3-.3.7-.3 1.1 0 .8.4 1.4 1 1.8-.4 0-.7-.1-1-.3v.1c0 1.1.8 2 1.8 2.2-.2.1-.4.1-.6.1-.1 0-.3 0-.4-.1.3.9 1.1 1.5 2.1 1.5-.8.6-1.7 1-2.8 1-.2 0-.4 0-.5 0 1 .6 2.1 1 3.4 1 4.1 0 6.3-3.4 6.3-6.3v-.3c.4-.3.8-.7 1.1-1.2z" fill="#ffffff"/></svg>
+        </span>
+        <!-- Instagram -->
+        <span class="ce-icon" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#16a34a" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#16a34a" stroke="none"/></svg>
+        </span>
+        <!-- YouTube -->
+        <span class="ce-icon" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="#16a34a"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>
+        </span>
+      </div>
+      <div class="ce-sep"></div>
+      <span class="ce-social-handle">@KisanBadlega</span>
+    </div>
+  </footer>
+
+<script>
+// Master intro + continuous pro-editor motion across 3 photo cards
+gm.timeline({ duration: 18 })
+  .from('#ceTitle',  { y: 24, opacity: 0, ease: 'expo.out', duration: 0.45 }, 0.05)
+  .from('#card1',    { y: 70, opacity: 0, scale: 0.9, ease: 'back.out(1.5)', duration: 0.55 }, 0.15)
+  .from('#card2',    { y: 90, opacity: 0, scale: 0.9, ease: 'back.out(1.6)', duration: 0.6 }, 0.28)
+  .from('#card3',    { y: 70, opacity: 0, scale: 0.9, ease: 'back.out(1.5)', duration: 0.55 }, 0.4)
+  .from('#ceSocial', { y: 24, opacity: 0, ease: 'expo.out', duration: 0.45 }, 0.45)
+  // Dynamic Ken Burns + pro-editor card spotlight transitions across all 3 beats
+  .fromTo('#img1', { scale: 1.0 }, { scale: 1.24, ease: 'sine.inOut', duration: 6.0 }, 0)
+  .to('#img1',     { scale: 1.05, ease: 'sine.inOut', duration: 6.0 }, 6.0)
+  .to('#img1',     { scale: 1.18, ease: 'sine.inOut', duration: 6.0 }, 12.0)
+  .fromTo('#img2', { scale: 1.18 }, { scale: 1.0, ease: 'sine.inOut', duration: 6.0 }, 0)
+  .to('#img2',     { scale: 1.24, ease: 'sine.inOut', duration: 6.0 }, 6.0)
+  .to('#img2',     { scale: 1.04, ease: 'sine.inOut', duration: 6.0 }, 12.0)
+  .fromTo('#img3', { scale: 1.0 }, { scale: 1.18, ease: 'sine.inOut', duration: 6.0 }, 0)
+  .to('#img3',     { scale: 1.04, ease: 'sine.inOut', duration: 6.0 }, 6.0)
+  .to('#img3',     { scale: 1.24, ease: 'sine.inOut', duration: 6.0 }, 12.0)
+  // Card elevation & gentle tilt choreography per beat
+  .to('#card1', { scale: 1.07, y: -12, rotation: -2, ease: 'sine.inOut', duration: 2.2 }, 1.2)
+  .to('#card1', { scale: 1.0, y: 14, rotation: -4.5, ease: 'sine.inOut', duration: 2.0 }, 3.6)
+  .to('#card2', { scale: 1.08, y: -26, ease: 'sine.inOut', duration: 2.4 }, 6.2)
+  .to('#card2', { scale: 1.0, y: -10, ease: 'sine.inOut', duration: 2.4 }, 9.0)
+  .to('#card3', { scale: 1.07, y: -12, rotation: 2, ease: 'sine.inOut', duration: 2.4 }, 12.2)
+  .to('#card3', { scale: 1.02, y: 4, rotation: 4.5, ease: 'sine.inOut', duration: 2.6 }, 15.0);
+
+gm.timeline('#b1')
+  .from('#b1k', { y: 20, opacity: 0, duration: 0.45 }, 0.35)
+  .from('#b1s', { y: 30, opacity: 0, ease: 'expo.out', duration: 0.6 }, 0.55)
+  .from('#b1a', { y: 20, opacity: 0, duration: 0.45 }, 1.1)
+  .to('#b1a',   { scale: 1.08, ease: 'sine.inOut', duration: 1.2 }, 2.8)
+  .to('#b1a',   { scale: 1.0, ease: 'sine.inOut', duration: 1.0 }, 4.2)
+  .to('#b1',    { opacity: 0, y: -20, duration: 0.35 }, 5.65);
+
+gm.timeline('#b2')
+  .from('#b2h',  { y: 24, opacity: 0, duration: 0.45 }, 0.15)
+  .from('#b2c1', { x: -40, opacity: 0, ease: 'back.out(1.4)', duration: 0.55 }, 0.4)
+  .from('#b2c2', { x: 40, opacity: 0, scale: 0.92, ease: 'back.out(1.7)', duration: 0.6 }, 0.65)
+  .to('#b2c2',   { scale: 1.05, y: -8, ease: 'sine.inOut', duration: 1.5 }, 2.2)
+  .to('#b2c2',   { scale: 1.0, y: 0, ease: 'sine.inOut', duration: 1.4 }, 3.9)
+  .to('#b2',     { opacity: 0, y: -20, duration: 0.35 }, 5.65);
+
+gm.timeline('#b3')
+  .from('#b3i1', { x: -50, opacity: 0, ease: 'back.out(1.4)', duration: 0.55 }, 0.2)
+  .from('#b3i2', { x: -50, opacity: 0, ease: 'back.out(1.4)', duration: 0.55 }, 0.55)
+  .from('#b3p',  { scale: 0.9, opacity: 0, ease: 'back.out(1.7)', duration: 0.55 }, 0.95)
+  .to('#b3p',    { scale: 1.06, ease: 'sine.inOut', duration: 1.6 }, 2.4)
+  .to('#b3p',    { scale: 1.0, ease: 'sine.inOut', duration: 1.6 }, 4.2);
+</script>
+</body>
+</html>
