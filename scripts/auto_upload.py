@@ -118,12 +118,27 @@ def upload_instagram(public_video_url: str, caption: str) -> str:
     print(f"UPLOADED Instagram Reel: id={pub.get('id')}")
     return str(pub.get("id", ""))
 
+def get_fb_page_token(fb_id: str, token: str) -> str:
+    """Exchange a User Access Token for the Page Access Token if needed."""
+    try:
+        res = http_json(
+            f"{GRAPH_API}/{fb_id}?" + urllib.parse.urlencode({"fields": "access_token", "access_token": token})
+        )
+        page_tok = (res.get("access_token") or "").strip()
+        if page_tok:
+            return page_tok
+    except Exception:
+        pass
+    return token
+
+
 def upload_facebook(mp4_path: str, description: str) -> str:
     token = os.environ.get("META_ACCESS_TOKEN", "").strip()
     fb_id = os.environ.get("FB_PAGE_ID", "").strip()
     if not (token and fb_id):
         print("SKIP Facebook: credentials not set.")
         return ""
+    token = get_fb_page_token(fb_id, token)
 
     start_res = http_json(
         f"{GRAPH_API}/{fb_id}/video_reels?" + urllib.parse.urlencode({"upload_phase": "start", "access_token": token}),
