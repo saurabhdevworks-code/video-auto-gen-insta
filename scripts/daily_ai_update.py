@@ -166,10 +166,23 @@ def main() -> None:
     proj_dir = ROOT / "projects" / f"ai-update-{today}"
     proj_dir.mkdir(parents=True, exist_ok=True)
     data_path = proj_dir / "data.json"
-    data_path.write_text(json.dumps(build_payload(stories, today), indent=2, ensure_ascii=False), encoding="utf-8")
 
     out_mp4 = ROOT / "output" / "ai-software-update" / f"ai_update_{today}.mp4"
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    payload = build_payload(stories, today)
+    data_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    caption = (
+        f"{payload['hookPre']} {payload['hookHl']}\n\n"
+        f"{payload['whyMatters']}\n\n"
+        f"{payload['outroTitle']}\n\n"
+        "#AI #SoftwareEngineering #DevUpdates #TechNews #Coding #Reels"
+    )
+    meta_path = out_mp4.with_suffix(".json")
+    meta_path.write_text(
+        json.dumps({"title": payload["title"], "description": caption, "tags": ["ai", "software", "coding", "tech"]}, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
     subprocess.run(["node", "src/cli.js", "check", str(TEMPLATE), "--data", str(data_path)], cwd=ROOT, check=True)
     subprocess.run(["node", "src/cli.js", "render", str(TEMPLATE), "--data", str(data_path), "-o", str(out_mp4)], cwd=ROOT, check=True)
