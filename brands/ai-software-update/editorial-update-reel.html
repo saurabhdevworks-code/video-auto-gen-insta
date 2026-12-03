@@ -1,0 +1,403 @@
+<!doctype html>
+<html data-width="1080" data-height="1920" data-fps="30" data-duration="26">
+<head>
+<meta charset="utf-8">
+<title>{{data.title|AI & Software Update — White Editorial}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+  body { --duration: 26s; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .stage {
+    position: absolute; inset: 0; z-index: 20;
+    padding: 200px 60px 120px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  /* ── SCENE 1: HOOK ── */
+  .wire-card {
+    background: #FFFFFF; border: 2px solid var(--border-subtle);
+    border-radius: 32px; padding: 36px; margin-bottom: 32px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+  .wire-top {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid #F1F5F9; padding-bottom: 22px; margin-bottom: 24px;
+  }
+  .badge-breaking {
+    background: var(--accent-crimson-soft); color: var(--accent-crimson);
+    border: 1.5px solid #FECACA; padding: 8px 20px; border-radius: 12px;
+    font-size: 24px; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .wire-meta { font-size: 24px; font-weight: 600; color: var(--ink-muted); }
+  .node-box {
+    background: #F8FAFC; border: 2px solid #E2E8F0;
+    border-radius: 24px; padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .node-kicker { font-size: 24px; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.05em; }
+  .node-title { font-size: 40px; font-weight: 800; color: var(--ink-primary); margin: 8px 0 14px; }
+  .node-chip {
+    display: inline-block; background: var(--accent-cobalt-soft); color: var(--accent-cobalt);
+    padding: 8px 20px; border-radius: 12px; font-size: 26px; font-weight: 700;
+  }
+  .headline-card { border-radius: 40px; padding: 52px 48px; }
+  .accent-bar { width: 88px; height: 8px; border-radius: 999px; background: var(--accent-cobalt); margin-bottom: 30px; }
+  .headline-card h1 {
+    font-size: 68px; font-weight: 800; line-height: 1.12; letter-spacing: -0.025em;
+    color: var(--ink-primary); margin-bottom: 24px; text-wrap: balance;
+  }
+  .headline-card h1 .hl { color: var(--accent-cobalt); text-decoration: underline; text-decoration-color: #BFDBFE; text-decoration-thickness: 8px; text-underline-offset: 8px; }
+  .headline-card p { font-size: 34px; line-height: 1.45; color: var(--ink-secondary); font-weight: 500; }
+  .quote-pill {
+    margin-top: 32px; text-align: center;
+  }
+  .quote-pill span {
+    display: inline-block; background: #FFFFFF; border: 2px solid var(--border-subtle);
+    padding: 20px 36px; border-radius: 24px; font-size: 28px; font-weight: 600; color: var(--ink-primary);
+    box-shadow: 0 8px 24px rgba(15,23,42,0.05);
+  }
+
+  /* ── SCENE 2: BENCHMARK BARS ── */
+  .bench-card {
+    background: #FFFFFF; border: 2px solid var(--border-subtle);
+    border-radius: 40px; padding: 48px; margin-bottom: 32px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.06);
+  }
+  .bench-meta { display: flex; justify-content: space-between; font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+  .bench-card h2 { font-size: 50px; font-weight: 800; margin-bottom: 38px; color: var(--ink-primary); }
+  .bar-row { margin-bottom: 32px; }
+  .bar-lbls { display: flex; justify-content: space-between; align-items: center; font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+  .bar-tag { background: var(--accent-cobalt-soft); color: var(--accent-cobalt); padding: 4px 14px; border-radius: 8px; font-size: 24px; margin-left: 12px; }
+  .bar-track { height: 28px; background: #F1F5F9; border-radius: 999px; overflow: hidden; padding: 4px; }
+  .bar-fill { height: 100%; border-radius: 999px; transform-origin: 0 50%; transform: scaleX(0.03); }
+  .bench-footer {
+    margin-top: 28px; padding-top: 24px; border-top: 2px solid #F1F5F9;
+    display: flex; align-items: center; justify-content: space-between; font-size: 26px; font-weight: 600; color: var(--ink-muted);
+  }
+  .cost-chip { background: var(--accent-crimson-soft); color: var(--accent-crimson); padding: 8px 20px; border-radius: 12px; font-weight: 700; }
+  .transcript-box { border-radius: 32px; padding: 38px 42px; }
+  .transcript-kicker { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; color: var(--ink-muted); margin-bottom: 14px; }
+  .transcript-text { font-size: 40px; font-weight: 700; line-height: 1.35; color: var(--ink-primary); text-wrap: balance; }
+
+  /* ── SCENE 3: 3D LIGHT TERMINAL ── */
+  .term-head-row { display: flex; justify-content: space-between; font-size: 26px; font-weight: 700; margin-bottom: 24px; padding: 0 8px; }
+  .terminal-wrap { perspective: 1200px; margin-bottom: 36px; }
+  .terminal-3d {
+    background: #FFFFFF; border: 2px solid var(--border-subtle); border-radius: 32px; overflow: hidden;
+    transform: rotateX(4deg) rotateY(-4deg);
+    box-shadow: 24px 36px 70px rgba(15, 23, 42, 0.14);
+  }
+  .term-chrome {
+    background: #F8FAFC; border-bottom: 2px solid var(--border-subtle);
+    padding: 22px 32px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .dots { display: flex; gap: 12px; }
+  .dots span { width: 18px; height: 18px; border-radius: 50%; background: #CBD5E1; }
+  .term-badge { background: var(--accent-cobalt-soft); color: var(--accent-cobalt); padding: 6px 16px; border-radius: 8px; font-size: 24px; font-weight: 700; }
+  .code-body { padding: 34px 36px; font-size: 28px; line-height: 1.7; color: #1E293B; }
+  .code-line { padding: 6px 16px; border-radius: 10px; white-space: pre; }
+  .code-line.hl { background: var(--accent-cobalt-soft); border-left: 6px solid var(--accent-cobalt); }
+  .kw { color: var(--accent-cobalt); font-weight: 700; }
+  .str { color: var(--accent-crimson); font-weight: 600; }
+  .cmt { color: #64748B; }
+  .takeaway { border-radius: 32px; padding: 38px 42px; border-left: 10px solid var(--accent-cobalt); }
+  .takeaway-lbl { font-size: 24px; font-weight: 700; color: var(--ink-muted); margin-bottom: 10px; }
+  .takeaway p { font-size: 34px; font-weight: 700; line-height: 1.38; color: var(--ink-primary); }
+
+  /* ── SCENE 4: COMPARISON MATRIX ── */
+  .matrix-kicker {
+    display: inline-block; background: var(--accent-crimson-soft); color: var(--accent-crimson);
+    border: 1.5px solid #FECACA; padding: 10px 24px; border-radius: 12px;
+    font-size: 24px; font-weight: 700; margin-bottom: 18px;
+  }
+  .matrix-title { font-size: 62px; font-weight: 800; color: var(--ink-primary); margin-bottom: 32px; }
+  .matrix-card {
+    background: #FFFFFF; border: 2px solid var(--border-subtle);
+    border-radius: 36px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07);
+  }
+  .m-grid { display: grid; grid-template-columns: 1.1fr 1fr 1.15fr; align-items: center; padding: 30px 36px; border-bottom: 2px solid #F1F5F9; }
+  .m-grid.head { background: #F8FAFC; border-bottom: 2px solid var(--border-subtle); font-size: 24px; font-weight: 700; }
+  .m-grid:last-child { border-bottom: none; }
+  .m-metric { font-size: 30px; font-weight: 700; color: var(--ink-primary); }
+  .m-old { font-size: 28px; color: #64748B; text-decoration: line-through; }
+  .m-new { font-size: 28px; font-weight: 800; color: var(--accent-cobalt); background: var(--accent-cobalt-soft); padding: 12px 18px; border-radius: 14px; text-align: center; }
+
+  /* ── SCENE 5: OUTRO LOOP ── */
+  .outro-card { border-radius: 40px; padding: 60px 48px; text-align: center; }
+  .outro-icon {
+    width: 100px; height: 100px; border-radius: 28px; background: var(--accent-cobalt); color: #FFFFFF;
+    margin: 0 auto 28px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 18px 38px rgba(29, 78, 216, 0.25);
+  }
+  .outro-kicker { font-size: 26px; font-weight: 700; color: var(--accent-cobalt); letter-spacing: 0.08em; }
+  .outro-card h2 { font-size: 60px; font-weight: 800; line-height: 1.15; margin: 18px 0 24px; color: var(--ink-primary); text-wrap: balance; }
+  .outro-sub { font-size: 32px; color: var(--ink-secondary); line-height: 1.45; margin-bottom: 40px; }
+  .loop-box { background: #F8FAFC; border: 2px solid var(--border-subtle); border-radius: 24px; padding: 28px 32px; text-align: left; }
+  .loop-head { display: flex; justify-content: space-between; font-size: 24px; font-weight: 700; color: var(--ink-muted); margin-bottom: 10px; }
+  .loop-quote { font-size: 30px; font-weight: 700; font-style: italic; color: var(--ink-primary); line-height: 1.38; }
+</style>
+<script type="application/json" id="gm-data">
+{
+  "title": "AI & Software Update — White Editorial",
+  "badge": "AI // DEV BRIEFING",
+  "handle": "@aidevbrief",
+  "s1Badge": "BREAKING RELEASE",
+  "s1Meta": "WIRE • JUST NOW",
+  "modelKicker": "MODEL WEIGHTS • OPEN",
+  "modelName": "V4-CodeReasoner 32B",
+  "modelBench": "SWE-Bench Verified: 74.8%",
+  "hookPre": "Local Coding Models Just Surpassed",
+  "hookHl": "Frontier APIs",
+  "hookSub": "A 32-billion parameter open-weights release runs locally on a single workstation at 110 tokens/sec.",
+  "hookQuote": "\"...and it runs completely offline on standard dev hardware.\"",
+  "benchTitle": "Autonomous Repo Resolution",
+  "b1Name": "V4-CodeReasoner (Local)",
+  "b1Tag": "+40% FASTER",
+  "b1Val": "74.8%",
+  "b2Name": "Proprietary Cloud Flagship",
+  "b2Val": "68.2%",
+  "b3Name": "Previous Open SOTA (Q3)",
+  "b3Val": "51.4%",
+  "benchCost": "$0.00 / 1M TOKENS",
+  "transcript": "When a local 32B model hits 74.8% on SWE-Bench, paying per token stops making sense.",
+  "fileTab": "speculative_decode.py",
+  "whyMatters": "Multi-token speculative decoding cuts memory bandwidth bottlenecks by 62% on consumer GPUs.",
+  "outroTitle": "Would you replace your cloud coding API this quarter?",
+  "outroSub": "Benchmarks, quantization scripts & weights linked in the briefing notes below.",
+  "loopQuote": "\"...and that is the exact reason why local coding models just surpassed frontier APIs.\""
+}
+</script>
+</head>
+<body>
+  <div class="architectural-grid"></div>
+  <div class="top-fade"></div>
+  <div class="progress-bar-container"><div class="progress-bar"></div></div>
+  <gm-include src="parts/header.html" badge="{{data.badge|AI // DEV BRIEFING}}" handle="{{data.handle|@aidevbrief}}"></gm-include>
+
+  <main>
+    <!-- SCENE 1 (0s - 4.5s): HOOK -->
+    <section class="scene" id="s1" data-start="0" data-duration="4.5">
+      <div class="stage">
+        <div class="wire-card" id="s1wire">
+          <div class="wire-top">
+            <div>
+              <span class="badge-breaking mono">{{data.s1Badge|BREAKING RELEASE}}</span>
+              <span class="wire-meta" style="margin-left:16px;">{{data.s1Meta|WIRE • JUST NOW}}</span>
+            </div>
+          </div>
+          <div class="node-box">
+            <div>
+              <div class="node-kicker mono">{{data.modelKicker|MODEL WEIGHTS • OPEN}}</div>
+              <div class="node-title">{{data.modelName|V4-CodeReasoner 32B}}</div>
+              <div class="node-chip">{{data.modelBench|SWE-Bench Verified: 74.8%}}</div>
+            </div>
+            <svg width="200" height="160" viewBox="0 0 100 80" fill="none">
+              <rect x="6" y="12" width="24" height="24" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+              <rect x="6" y="46" width="24" height="24" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+              <rect x="66" y="28" width="28" height="28" rx="7" fill="#1D4ED8"/>
+              <path d="M30 24H48V42H66" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M30 58H48V42" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="80" cy="42" r="4" fill="#FFFFFF"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="editorial-glass headline-card" id="s1head">
+          <div class="accent-bar"></div>
+          <h1>{{data.hookPre|Local Coding Models Just Surpassed}} <span class="hl">{{data.hookHl|Frontier APIs}}</span></h1>
+          <p>{{data.hookSub|A 32-billion parameter open-weights release runs locally on a single workstation at 110 tokens/sec.}}</p>
+        </div>
+
+        <div class="quote-pill" id="s1quote">
+          <span>{{data.hookQuote|"...and it runs completely offline on standard dev hardware."}}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2 (4.5s - 10.5s): BENCHMARK BARS -->
+    <section class="scene" id="s2" data-start="4.5" data-duration="6.0">
+      <div class="stage">
+        <div class="bench-card" id="s2bench">
+          <div class="bench-meta mono">
+            <span style="color:var(--accent-cobalt);">BENCHMARK EVIDENCE</span>
+            <span style="color:var(--ink-muted);">SWE-BENCH VERIFIED</span>
+          </div>
+          <h2>{{data.benchTitle|Autonomous Repo Resolution}}</h2>
+
+          <div class="bar-row">
+            <div class="bar-lbls">
+              <span>{{data.b1Name|V4-CodeReasoner (Local)}} <span class="bar-tag mono">{{data.b1Tag|+40% FASTER}}</span></span>
+              <span class="mono" style="color:var(--accent-cobalt);">{{data.b1Val|74.8%}}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="bar1" style="background:var(--accent-cobalt);"></div></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-lbls">
+              <span style="color:var(--ink-secondary);">{{data.b2Name|Proprietary Cloud Flagship}}</span>
+              <span class="mono" style="color:var(--ink-secondary);">{{data.b2Val|68.2%}}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="bar2" style="background:#94A3B8;"></div></div>
+          </div>
+
+          <div class="bar-row" style="margin-bottom:0;">
+            <div class="bar-lbls">
+              <span style="color:var(--ink-muted);">{{data.b3Name|Previous Open SOTA (Q3)}}</span>
+              <span class="mono" style="color:var(--ink-muted);">{{data.b3Val|51.4%}}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="bar3" style="background:#CBD5E1;"></div></div>
+          </div>
+
+          <div class="bench-footer">
+            <span>Zero cloud telemetry</span>
+            <span class="cost-chip mono">{{data.benchCost|$0.00 / 1M TOKENS}}</span>
+          </div>
+        </div>
+
+        <div class="editorial-glass transcript-box" id="s2trans">
+          <div class="transcript-kicker mono">
+            <span style="width:12px;height:12px;border-radius:50%;background:var(--accent-cobalt);"></span>
+            <span>LIVE TRANSCRIPT</span>
+          </div>
+          <div class="transcript-text">{{data.transcript|When a local 32B model hits 74.8% on SWE-Bench, paying per token stops making sense.}}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3 (10.5s - 16.5s): 3D LIGHT-MODE CODE TERMINAL -->
+    <section class="scene" id="s3" data-start="10.5" data-duration="6.0">
+      <div class="stage">
+        <div class="term-head-row mono" id="s3head">
+          <span style="color:var(--accent-cobalt);">ARCHITECTURE DIFF</span>
+          <span style="color:var(--ink-muted);">runtime_engine.py</span>
+        </div>
+
+        <div class="terminal-wrap" id="s3term">
+          <div class="terminal-3d">
+            <div class="term-chrome">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="mono" style="font-size:24px;color:var(--ink-muted);">{{data.fileTab|speculative_decode.py}}</span>
+              <span class="term-badge mono">INT4</span>
+            </div>
+            <div class="code-body mono">
+              <div class="code-line"><span class="kw">from</span> engine <span class="kw">import</span> LocalRuntime</div>
+              <div class="code-line cmt"># 4x draft-token verification</div>
+              <div class="code-line hl">model = LocalRuntime(<span class="str">"v4-reasoner-32b"</span>)</div>
+              <div class="code-line">stream = model.generate(</div>
+              <div class="code-line">  prompt=repo_context,</div>
+              <div class="code-line">  speculative_steps=<span class="kw">5</span>,</div>
+              <div class="code-line">  kv_cache=<span class="str">"fp8_quantized"</span></div>
+              <div class="code-line">)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-glass takeaway" id="s3take">
+          <div class="takeaway-lbl mono">WHY IT MATTERS</div>
+          <p>{{data.whyMatters|Multi-token speculative decoding cuts memory bandwidth bottlenecks by 62% on consumer GPUs.}}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4 (16.5s - 22.0s): COMPARISON MATRIX -->
+    <section class="scene" id="s4" data-start="16.5" data-duration="5.5">
+      <div class="stage">
+        <div id="s4hdr">
+          <span class="matrix-kicker mono">PRODUCTION ECONOMICS</span>
+          <h2 class="matrix-title">Enterprise Stack Shift</h2>
+        </div>
+
+        <div class="matrix-card" id="s4mat">
+          <div class="m-grid head mono">
+            <div style="color:var(--ink-muted);">METRIC</div>
+            <div style="color:var(--ink-secondary);">BEFORE</div>
+            <div style="color:var(--accent-cobalt);text-align:center;">NOW (LOCAL)</div>
+          </div>
+          <div class="m-grid" id="mr1">
+            <div class="m-metric">Latency</div>
+            <div class="m-old mono">1,800 ms</div>
+            <div class="m-new mono">145 ms</div>
+          </div>
+          <div class="m-grid" id="mr2">
+            <div class="m-metric">1M Tokens</div>
+            <div class="m-old mono">$15.00</div>
+            <div class="m-new mono">$0.12</div>
+          </div>
+          <div class="m-grid" id="mr3">
+            <div class="m-metric">Data Privacy</div>
+            <div class="m-old" style="text-decoration:none;color:var(--accent-crimson);">3rd-Party API</div>
+            <div class="m-new">Air-Gapped</div>
+          </div>
+          <div class="m-grid" id="mr4">
+            <div class="m-metric">Context</div>
+            <div class="m-old mono" style="text-decoration:none;">32K</div>
+            <div class="m-new mono">128K Native</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5 (22.0s - 26.0s): OUTRO LOOP -->
+    <section class="scene" id="s5" data-start="22.0" data-duration="4.0">
+      <div class="stage">
+        <div class="editorial-glass outro-card" id="s5card">
+          <div class="outro-icon">
+            <svg width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </div>
+          <div class="outro-kicker mono">ENGINEERING VERDICT</div>
+          <h2>{{data.outroTitle|Would you replace your cloud coding API this quarter?}}</h2>
+          <p class="outro-sub">{{data.outroSub|Benchmarks, quantization scripts & weights linked in the briefing notes below.}}</p>
+          <div class="loop-box" id="s5loop">
+            <div class="loop-head mono">
+              <span>SEAMLESS LOOP BRIDGE</span>
+              <span style="color:var(--accent-cobalt);">NEXT -&gt; SCENE 01</span>
+            </div>
+            <div class="loop-quote">{{data.loopQuote|"...and that is the exact reason why local coding models just surpassed frontier APIs."}}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+gm.timeline('#s1')
+  .from('#s1wire', { y: 40, opacity: 0, ease: 'expo.out', duration: 0.6 }, 0.1)
+  .from('#s1head', { y: 50, opacity: 0, ease: 'expo.out', duration: 0.65 }, 0.25)
+  .from('#s1quote', { y: 30, opacity: 0, ease: 'back.out(1.5)', duration: 0.5 }, 0.55)
+  .to('#s1wire', { scale: 1.02, duration: 3.0, ease: 'sine.inOut' }, 0.8)
+  .to('#s1', { y: -40, opacity: 0, duration: 0.4 }, 4.1);
+
+gm.timeline('#s2')
+  .from('#s2bench', { y: 45, opacity: 0, ease: 'expo.out', duration: 0.6 }, 0.1)
+  .fromTo('#bar1', { scaleX: 0.03 }, { scaleX: 0.94, ease: 'expo.out', duration: 1.0 }, 0.45)
+  .fromTo('#bar2', { scaleX: 0.03 }, { scaleX: 0.68, ease: 'expo.out', duration: 1.0 }, 0.6)
+  .fromTo('#bar3', { scaleX: 0.03 }, { scaleX: 0.51, ease: 'expo.out', duration: 1.0 }, 0.75)
+  .from('#s2trans', { y: 36, opacity: 0, ease: 'expo.out', duration: 0.55 }, 0.9)
+  .to('#s2', { y: -40, opacity: 0, duration: 0.4 }, 5.6);
+
+gm.timeline('#s3')
+  .from('#s3head', { y: 24, opacity: 0, duration: 0.4 }, 0.1)
+  .from('#s3term', { y: 50, opacity: 0, scale: 0.96, ease: 'expo.out', duration: 0.65 }, 0.25)
+  .to('#s3term .terminal-3d', { rotateX: 1, rotateY: 4, duration: 4.5, ease: 'sine.inOut' }, 0.9)
+  .from('#s3take', { y: 36, opacity: 0, ease: 'expo.out', duration: 0.55 }, 0.65)
+  .to('#s3', { y: -40, opacity: 0, duration: 0.4 }, 5.6);
+
+gm.timeline('#s4')
+  .from('#s4hdr', { y: 30, opacity: 0, duration: 0.5 }, 0.1)
+  .from('#s4mat', { y: 40, opacity: 0, ease: 'expo.out', duration: 0.55 }, 0.25)
+  .from(['#mr1','#mr2','#mr3','#mr4'], { x: -30, opacity: 0, stagger: 0.14, ease: 'power3.out', duration: 0.45 }, 0.5)
+  .to('#s4', { y: -40, opacity: 0, duration: 0.4 }, 5.1);
+
+gm.timeline('#s5')
+  .from('#s5card', { scale: 0.92, y: 40, opacity: 0, ease: 'expo.out', duration: 0.65 }, 0.1)
+  .from('#s5loop', { y: 24, opacity: 0, ease: 'power3.out', duration: 0.5 }, 0.45);
+</script>
+</body>
+</html>

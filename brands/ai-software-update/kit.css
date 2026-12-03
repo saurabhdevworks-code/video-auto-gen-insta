@@ -1,0 +1,97 @@
+/* AI & Software Update — White Editorial Brand Kit */
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-soft: #EFF6FF;
+  --accent-crimson: #DC2626;
+  --accent-crimson-soft: #FEF2F2;
+  --border-subtle: #E2E8F0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.architectural-grid {
+  position: absolute;
+  inset: -60px;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.048) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.048) 1.5px, transparent 1.5px);
+  background-size: 64px 64px;
+  animation: gridDrift 24s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes gridDrift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(64px, 64px); }
+}
+
+.top-fade {
+  position: absolute; top: 0; left: 0; right: 0; height: 280px;
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,0.75) 55%, transparent 100%);
+  pointer-events: none; z-index: 5;
+}
+
+.progress-bar-container {
+  position: absolute; top: 0; left: 0; width: 100%; height: 12px;
+  background: rgba(226, 232, 240, 0.85); z-index: 300;
+}
+.progress-bar {
+  height: 100%; width: 0%;
+  background: var(--accent-cobalt);
+  animation: progFill var(--duration, 26s) linear forwards;
+}
+@keyframes progFill { to { width: 100%; } }
+
+.top-header {
+  position: absolute; top: 56px; left: 60px; right: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 250;
+}
+.ticker-pill {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  padding: 16px 32px;
+  border-radius: 999px;
+  display: flex; align-items: center; gap: 16px;
+}
+.pulse-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--accent-crimson);
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+@keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.85)} }
+.ticker-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 26px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-primary);
+}
+.handle-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid var(--border-subtle);
+  padding: 14px 28px; border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px; font-weight: 600; color: var(--ink-secondary);
+}
+
+.editorial-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.10);
+}
