@@ -1,0 +1,45 @@
+name: Daily AI & Software Update Video
+
+on:
+  schedule:
+    # 4:00 PM IST = 10:30 UTC
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  generate-daily-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg and Chrome
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg google-chrome-stable
+          ffmpeg -version
+
+      - name: Fetch news & render daily AI update MP4
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/daily_ai_update.py
+
+      - name: Upload rendered MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-software-update-${{ github.run_number }}
+          path: output/ai-software-update/*.mp4
+          retention-days: 30
